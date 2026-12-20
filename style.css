@@ -159,6 +159,30 @@ a:hover {
   text-decoration: none;
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-install-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #3584e4;
+  color: #fff;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.header-install-btn:hover {
+  background: #1c71d8;
+  text-decoration: none;
+}
+
 .icon-btn {
   display: inline-flex;
   align-items: center;
@@ -708,25 +732,142 @@ a:hover {
 }
 
 @media (max-width: 600px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .header-inner {
+    height: 54px;
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+
   .nav {
     display: none;
   }
-  .hero {
-    padding: 48px 18px 32px;
+
+  .header-install-btn {
+    display: inline-flex;
   }
-  .metrics-grid,
+
+  .hero {
+    padding: 40px 16px 28px;
+  }
+
+  .hero-logo {
+    width: 72px;
+    height: 72px;
+    margin-bottom: 14px;
+  }
+
+  .hero-actions {
+    width: 100%;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    min-height: 46px;
+    justify-content: center;
+  }
+
+  /* Swipeable horizontal screenshot tabs */
+  .segmented {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .segmented::-webkit-scrollbar {
+    display: none;
+  }
+
+  .seg-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    min-height: 38px;
+    scroll-snap-align: start;
+  }
+
+  .shot-frame img {
+    border-radius: 12px;
+  }
+
+  .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .metric-card {
+    padding: 16px 12px;
+  }
+
+  .metric-value {
+    font-size: 1.55rem;
+  }
+
   .features-grid {
     grid-template-columns: 1fr;
+    gap: 12px;
   }
+
+  .feature-card {
+    padding: 18px;
+  }
+
+  .compare-table th,
+  .compare-table td {
+    padding: 11px 12px;
+    font-size: 0.85rem;
+  }
+
+  /* Compact horizontally scrollable install tabs */
   .install-tabs {
-    flex-direction: column;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
   }
+
+  .install-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
   .install-tab {
-    border-bottom: 1px solid var(--border);
-    border-left: 2px solid transparent;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    min-height: 44px;
+    padding: 10px 14px;
+    font-size: 0.87rem;
   }
-  .install-tab.active {
-    border-bottom-color: var(--border);
-    border-left-color: var(--accent);
+
+  .install-panel {
+    padding: 16px;
+  }
+
+  .code-box {
+    padding: 12px 12px 44px 12px;
+  }
+
+  .code-box pre {
+    font-size: 0.8rem;
+  }
+
+  .copy-btn {
+    top: auto;
+    bottom: 8px;
+    right: 8px;
+    min-height: 30px;
+    padding: 4px 12px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
