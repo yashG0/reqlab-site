@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ReqLab — Native GNOME REST API Client</title>
+  <meta name="description" content="Explore. Test. Understand. A fast, lightweight, native GNOME REST API testing workbench built with Python 3, GTK4, Libadwaita, httpx, and SQLite. No Electron, no account." />
+  <meta name="theme-color" content="#1e1e1e" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:title" content="ReqLab — Native GNOME REST API Client" />
+  <meta property="og:description" content="Fast, local-first REST API workbench for Linux & GNOME. ~80 MB RAM, under 1 MB Flatpak, libsecret keyring. No Electron, no account." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/dark-workbench.png" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/reqlab.svg" />
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    // Apply saved or system theme before first paint to avoid flicker
+    (function () {
+      var saved = localStorage.getItem('reqlab-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="ReqLab home">
+        <img src="assets/reqlab.svg" alt="" width="28" height="28" />
+        <span>ReqLab</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#performance">Performance</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/yashG0/reqlab" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero container">
+      <img class="hero-logo" src="assets/reqlab.svg" alt="ReqLab Logo" width="88" height="88" />
+      <a class="version-pill" href="https://github.com/yashG0/reqlab/releases/tag/v2.2.0" target="_blank" rel="noopener">
+        <span class="dot"></span>
+        <span>v2.2.0 · Linux · GPL-3.0</span>
+      </a>
+      <h1>Explore. Test. Understand.</h1>
+      <p class="hero-subtitle">
+        A native GNOME REST API testing workbench built with GTK4, Libadwaita, <code>httpx</code>, and SQLite.
+        <strong>No Electron. No account. No bloat.</strong>
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/yashG0/reqlab/releases/tag/v2.2.0" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Download v2.2.0
+        </a>
+        <a class="btn btn-secondary" href="#install">Install Commands</a>
+        <a class="btn btn-ghost" href="https://github.com/yashG0/reqlab" target="_blank" rel="noopener">
+          View Source
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7M7 7h10v10"></path>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- Interactive Screenshots -->
+    <section class="preview container" id="screenshots" aria-label="Application screenshots">
+      <div class="segmented" role="tablist" aria-label="View screenshot">
+        <button class="seg-btn active" role="tab" aria-selected="true" data-img="assets/dark-workbench.png" data-caption="Request Workbench in Adwaita Dark — syntax highlighting, tabs, and compact response chrome">Dark Mode</button>
+        <button class="seg-btn" role="tab" aria-selected="false" data-img="assets/light-workbench.png" data-caption="Request Workbench in Adwaita Light — follows your system theme and accent color">Light Mode</button>
+        <button class="seg-btn" role="tab" aria-selected="false" data-img="assets/collections.png" data-caption="Organized Collections &amp; nested folders with search, duplicate, and export redaction">Collections</button>
+        <button class="seg-btn" role="tab" aria-selected="false" data-img="assets/history.png" data-caption="Day-grouped History backed by indexed SQLite with method/status filters &amp; undo delete">History</button>
+        <button class="seg-btn" role="tab" aria-selected="false" data-img="assets/environments.png" data-caption="Structured Environments with Text &amp; Secret variables stored in libsecret">Environments</button>
+      </div>
+
+      <figure class="shot-frame">
+        <img id="shot-img" src="assets/dark-workbench.png" alt="ReqLab Request Workbench in Dark Mode" loading="eager" />
+        <figcaption id="shot-caption">Request Workbench in Adwaita Dark — syntax highlighting, tabs, and compact response chrome</figcaption>
+      </figure>
+    </section>
+
+    <!-- Measured Performance -->
+    <section class="metrics-section container" id="performance">
+      <div class="section-head">
+        <h2>Measured, not guessed.</h2>
+        <p>Benchmarked on Linux x86_64 with Python 3.14, GTK 4.24, and Libadwaita 1.10.</p>
+      </div>
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-value">~80 MB</div>
+          <div class="metric-label">Baseline RAM</div>
+          <div class="metric-note">85.4 MB peak even on a 20 MB response</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">991 KB</div>
+          <div class="metric-label">Flatpak Bundle</div>
+          <div class="metric-note">1.0 MB AppImage · GNOME 51 runtime</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">1.1 ms</div>
+          <div class="metric-label">History Query</div>
+          <div class="metric-note">Keyset paging on a 100,000-row SQLite DB</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">1.7 ms</div>
+          <div class="metric-label">JSON Tree Mount</div>
+          <div class="metric-note">Lazy virtualized view on 2.32 MB JSON</div>
+        </div>
+      </div>
+      <p class="metrics-footnote">
+        Full benchmarks in <a href="https://github.com/yashG0/reqlab/blob/main/docs/performance.md" target="_blank" rel="noopener">docs/performance.md</a>.
+      </p>
+    </section>
+
+    <!-- Features -->
+    <section class="features-section container" id="features">
+      <div class="section-head">
+        <h2>Everything you need for REST APIs.</h2>
+        <p>Calm, focused tooling without cloud lock-in or bloated runtimes.</p>
+      </div>
+      <div class="features-grid">
+        <article class="feature-card">
+          <div class="feature-icon accent-blue" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M9 3v18"></path></svg>
+          </div>
+          <h3>Native GTK4 &amp; Libadwaita</h3>
+          <p>Adaptive collapsible sidebar, System / Light / Dark themes, restrained system accent colors, and keyboard-first shortcuts.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon accent-green" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h20M2 12h14M2 18h18"></path></svg>
+          </div>
+          <h3>Language-Aware Output</h3>
+          <p>Auto-formats JSON, NDJSON, HTML, XML, SVG, CSS, and Forms. Highlights JS, TS, YAML, Markdown, SQL, Shell, and SSE.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon accent-amber" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"></path></svg>
+          </div>
+          <h3>JSON Tree, Images &amp; CSV</h3>
+          <p>Lazy virtualized JSON Tree (up to 5 MB, copy value/path), native image Preview (incl. dual SVG), and virtualized CSV/TSV Tables.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon accent-red" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          </div>
+          <h3>Local-First &amp; libsecret</h3>
+          <p>Credentials live in your system keyring — never plaintext SQLite. Inline warnings for raw secret headers and redacted exports by default.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon accent-blue" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+          </div>
+          <h3>Async Multi-Tab Engine</h3>
+          <p>Persistent <code>httpx</code> loop with streaming, temp-file spill (&gt;10 MB), total deadlines, isolated per-tab cancellation, and reopen closed tabs.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon accent-green" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+          </div>
+          <h3>Import, Assert &amp; Chain</h3>
+          <p>Import/export cURL, Postman v2.1, and ReqLab JSON. Run response assertions and extract values into secret or text environment variables.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Honest Comparison -->
+    <section class="compare-section container">
+      <div class="section-head">
+        <h2>Why ReqLab?</h2>
+        <p>Focused trade-offs for developers who want a fast Linux-native client.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Aspect</th>
+              <th class="col-reqlab">ReqLab 2.2.0</th>
+              <th>Electron / Web API Clients</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Baseline RAM</td>
+              <td class="col-reqlab"><strong>~80 MB</strong></td>
+              <td>300 MB – 1.2 GB+</td>
+            </tr>
+            <tr>
+              <td>Package Size</td>
+              <td class="col-reqlab"><strong>991 KB</strong> Flatpak</td>
+              <td>150 – 400 MB+</td>
+            </tr>
+            <tr>
+              <td>Desktop Integration</td>
+              <td class="col-reqlab">Native GTK4, Libadwaita, <code>libsecret</code></td>
+              <td>Custom web chrome</td>
+            </tr>
+            <tr>
+              <td>Account / Cloud</td>
+              <td class="col-reqlab"><strong>None</strong> — 100% local SQLite</td>
+              <td>Often required or pushed</td>
+            </tr>
+            <tr>
+              <td>Scope</td>
+              <td class="col-reqlab">REST / HTTP only <em>(focused)</em></td>
+              <td>GraphQL, gRPC, WebSocket, scripts</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Install -->
+    <section class="install-section container" id="install">
+      <div class="section-head">
+        <h2>Install ReqLab</h2>
+        <p>Choose Flatpak for the most consistent experience across Linux distributions.</p>
+      </div>
+
+      <div class="install-card">
+        <div class="install-tabs" role="tablist" aria-label="Install method">
+          <button class="install-tab active" role="tab" aria-selected="true" data-panel="panel-flatpak">
+            Flatpak <span class="rec-tag">Recommended</span>
+          </button>
+          <button class="install-tab" role="tab" aria-selected="false" data-panel="panel-appimage">AppImage</button>
+          <button class="install-tab" role="tab" aria-selected="false" data-panel="panel-meson">Build from Source</button>
+        </div>
+
+        <div class="install-panel active" id="panel-flatpak" role="tabpanel">
+          <p class="panel-desc">Download <code>ReqLab-x86_64.flatpak</code> from the <a href="https://github.com/yashG0/reqlab/releases/tag/v2.2.0" target="_blank" rel="noopener">v2.2.0 Release</a>, then run:</p>
+          <div class="code-box">
+            <pre><code>flatpak install --user ReqLab-x86_64.flatpak
+flatpak run me.yashgaurkar.ReqLab</code></pre>
+            <button class="copy-btn" type="button" aria-label="Copy command">Copy</button>
+          </div>
+          <p class="panel-note">Uses GNOME Platform 51 with SHA256-pinned bundled <code>httpx</code> wheels.</p>
+        </div>
+
+        <div class="install-panel" id="panel-appimage" role="tabpanel" hidden>
+          <p class="panel-desc">Download <code>ReqLab-x86_64.AppImage</code> from the <a href="https://github.com/yashG0/reqlab/releases/tag/v2.2.0" target="_blank" rel="noopener">v2.2.0 Release</a>, then run:</p>
+          <div class="code-box">
+            <pre><code>chmod +x ReqLab-x86_64.AppImage
+./ReqLab-x86_64.AppImage</code></pre>
+            <button class="copy-btn" type="button" aria-label="Copy command">Copy</button>
+          </div>
+          <p class="panel-note">Note: GTK4/Libadwaita AppImages use host system libraries and may vary across distros.</p>
+        </div>
+
+        <div class="install-panel" id="panel-meson" role="tabpanel" hidden>
+          <p class="panel-desc">Requires Python 3, GTK 4, Libadwaita, <code>python-httpx</code>, <code>libsecret</code>, Meson &amp; Ninja (optional: <code>gtksourceview5</code>, <code>jetbrains-mono</code>):</p>
+          <div class="code-box">
+            <pre><code>git clone https://github.com/yashG0/reqlab.git
+cd reqlab
+meson setup build --prefix=/usr/local
+meson compile -C build
+sudo meson install -C build
+reqlab</code></pre>
+            <button class="copy-btn" type="button" aria-label="Copy command">Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/reqlab.svg" alt="" width="24" height="24" />
+        <div>
+          <strong>ReqLab</strong>
+          <p>Licensed under GPL-3.0-or-later · © 2026 <a href="https://github.com/yashG0" target="_blank" rel="noopener">Yash Gaurkar</a></p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/yashG0/reqlab" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/yashG0/reqlab/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/yashG0/reqlab/issues" target="_blank" rel="noopener">Report Issue</a>
+        <a href="https://github.com/yashG0/reqlab/blob/main/docs/performance.md" target="_blank" rel="noopener">Benchmarks</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
