@@ -9,15 +9,18 @@
   --fg-muted: #5e5e68;
   --border: rgba(0, 0, 0, 0.09);
   --shadow: 0 20px 50px rgba(0, 0, 0, 0.10), 0 2px 8px rgba(0, 0, 0, 0.05);
-  --accent: #3584e4;
-  --accent-hover: #1c71d8;
-  --accent-soft: rgba(53, 132, 228, 0.12);
+  --accent: #5443e0;
+  --accent-hover: #3b2fa8;
+  --accent-soft: rgba(106, 90, 240, 0.12);
   --green: #26a269;
   --green-soft: rgba(38, 162, 105, 0.12);
-  --amber: #c67c00;
-  --amber-soft: rgba(229, 165, 10, 0.16);
+  --amber: #d47b00;
+  --amber-soft: rgba(255, 159, 28, 0.16);
   --red: #c01c28;
   --red-soft: rgba(192, 28, 40, 0.12);
+  --btn-gradient: linear-gradient(135deg, #6a5af0 0%, #4838cc 100%);
+  --btn-gradient-hover: linear-gradient(135deg, #7768f3 0%, #5342db 100%);
+  --brand-glow: rgba(106, 90, 240, 0.34);
   --header-bg: rgba(250, 250, 250, 0.82);
   --radius: 14px;
   --radius-sm: 9px;
@@ -33,13 +36,13 @@
     --fg-muted: #a6a6b0;
     --border: rgba(255, 255, 255, 0.09);
     --shadow: 0 24px 64px rgba(0, 0, 0, 0.45), 0 2px 10px rgba(0, 0, 0, 0.25);
-    --accent: #62a0ea;
-    --accent-hover: #3584e4;
-    --accent-soft: rgba(98, 160, 234, 0.16);
+    --accent: #9184f8;
+    --accent-hover: #6a5af0;
+    --accent-soft: rgba(106, 90, 240, 0.18);
     --green: #57e389;
     --green-soft: rgba(87, 227, 137, 0.14);
-    --amber: #f8e45c;
-    --amber-soft: rgba(248, 228, 92, 0.14);
+    --amber: #ffd166;
+    --amber-soft: rgba(255, 159, 28, 0.16);
     --red: #f66151;
     --red-soft: rgba(246, 97, 81, 0.15);
     --header-bg: rgba(30, 30, 30, 0.80);
@@ -55,13 +58,13 @@
   --fg-muted: #a6a6b0;
   --border: rgba(255, 255, 255, 0.09);
   --shadow: 0 24px 64px rgba(0, 0, 0, 0.45), 0 2px 10px rgba(0, 0, 0, 0.25);
-  --accent: #62a0ea;
-  --accent-hover: #3584e4;
-  --accent-soft: rgba(98, 160, 234, 0.16);
+  --accent: #9184f8;
+  --accent-hover: #6a5af0;
+  --accent-soft: rgba(106, 90, 240, 0.18);
   --green: #57e389;
   --green-soft: rgba(87, 227, 137, 0.14);
-  --amber: #f8e45c;
-  --amber-soft: rgba(248, 228, 92, 0.14);
+  --amber: #ffd166;
+  --amber-soft: rgba(255, 159, 28, 0.16);
   --red: #f66151;
   --red-soft: rgba(246, 97, 81, 0.15);
   --header-bg: rgba(30, 30, 30, 0.80);
@@ -172,14 +175,14 @@ a:hover {
   height: 34px;
   padding: 0 14px;
   border-radius: 999px;
-  background: #3584e4;
+  background: var(--btn-gradient);
   color: #fff;
   font-size: 0.84rem;
   font-weight: 600;
 }
 
 .header-install-btn:hover {
-  background: #1c71d8;
+  background: var(--btn-gradient-hover);
   text-decoration: none;
 }
 
@@ -223,7 +226,7 @@ a:hover {
 
 .hero-logo {
   margin-bottom: 18px;
-  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.2));
+  filter: drop-shadow(0 14px 30px var(--brand-glow));
 }
 
 .version-pill {
@@ -249,7 +252,7 @@ a:hover {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--green);
+  background: linear-gradient(135deg, #ffd166, #ff9f1c);
 }
 
 .hero h1 {
@@ -304,12 +307,13 @@ a:hover {
 }
 
 .btn-primary {
-  background: #3584e4;
+  background: var(--btn-gradient);
   color: #fff;
+  box-shadow: 0 6px 20px var(--brand-glow);
 }
 
 .btn-primary:hover {
-  background: #1c71d8;
+  background: var(--btn-gradient-hover);
 }
 
 .btn-secondary {
