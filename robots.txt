@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://reqlab.yashgaurkar.me/sitemap.xml
