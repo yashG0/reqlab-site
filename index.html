@@ -78,10 +78,12 @@
         <a href="#features">Features</a>
         <a href="#performance">Performance</a>
         <a href="#install">Install</a>
+        <a href="docs.html">Docs</a>
         <a href="https://github.com/yashG0/reqlab" target="_blank" rel="noopener">GitHub</a>
       </nav>
 
       <div class="header-actions">
+        <a class="header-docs" href="docs.html">Docs</a>
         <a class="header-install-btn" href="#install">Install</a>
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">
         <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -99,12 +101,11 @@
   <main id="top">
     <!-- Hero -->
     <section class="hero container">
-      <img class="hero-logo" src="assets/reqlab.svg" alt="ReqLab Logo" width="88" height="88" />
       <a class="version-pill" href="https://github.com/yashG0/reqlab/releases/tag/v2.2.0" target="_blank" rel="noopener">
         <span class="dot"></span>
-        <span>v2.2.0 · Linux · GPL-3.0</span>
+        <span>Version 2.2.0 for Linux, GPL-3.0</span>
       </a>
-      <h1>Explore. Test. Understand.</h1>
+      <h1>A REST API workbench made for GNOME</h1>
       <p class="hero-subtitle">
         A native GNOME REST API testing workbench built with GTK4, Libadwaita, <code>httpx</code>, and SQLite.
         <strong>No Electron. No account. No bloat.</strong>
@@ -118,7 +119,7 @@
           </svg>
           Download v2.2.0
         </a>
-        <a class="btn btn-secondary" href="#install">Install Commands</a>
+        <a class="btn btn-secondary" href="#install">Install instructions</a>
         <a class="btn btn-ghost" href="https://github.com/yashG0/reqlab" target="_blank" rel="noopener">
           View Source
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -142,39 +143,6 @@
         <img id="shot-img" src="assets/dark-workbench.png" alt="ReqLab Request Workbench in Dark Mode" loading="eager" />
         <figcaption id="shot-caption">Request Workbench in Adwaita Dark — syntax highlighting, tabs, and compact response chrome</figcaption>
       </figure>
-    </section>
-
-    <!-- Measured Performance -->
-    <section class="metrics-section container" id="performance">
-      <div class="section-head">
-        <h2>Measured, not guessed.</h2>
-        <p>Benchmarked on Linux x86_64 with Python 3.14, GTK 4.24, and Libadwaita 1.10.</p>
-      </div>
-      <div class="metrics-grid">
-        <div class="metric-card">
-          <div class="metric-value">~80 MB</div>
-          <div class="metric-label">Baseline RAM</div>
-          <div class="metric-note">85.4 MB peak even on a 20 MB response</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-value">991 KB</div>
-          <div class="metric-label">Flatpak Bundle</div>
-          <div class="metric-note">1.0 MB AppImage · GNOME 51 runtime</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-value">1.1 ms</div>
-          <div class="metric-label">History Query</div>
-          <div class="metric-note">Keyset paging on a 100,000-row SQLite DB</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-value">1.7 ms</div>
-          <div class="metric-label">JSON Tree Mount</div>
-          <div class="metric-note">Lazy virtualized view on 2.32 MB JSON</div>
-        </div>
-      </div>
-      <p class="metrics-footnote">
-        Full benchmarks in <a href="https://github.com/yashG0/reqlab/blob/main/docs/performance.md" target="_blank" rel="noopener">docs/performance.md</a>.
-      </p>
     </section>
 
     <!-- Features -->
@@ -234,6 +202,39 @@
       </div>
     </section>
 
+    <!-- Measured Performance -->
+    <section class="metrics-section container" id="performance">
+      <div class="section-head">
+        <h2>Measured, not guessed.</h2>
+        <p>Benchmarked on Linux x86_64 with Python 3.14, GTK 4.24, and Libadwaita 1.10.</p>
+      </div>
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-value">~80 MB</div>
+          <div class="metric-label">Baseline RAM</div>
+          <div class="metric-note">85.4 MB peak even on a 20 MB response</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">991 KB</div>
+          <div class="metric-label">Flatpak Bundle</div>
+          <div class="metric-note">1.0 MB AppImage · GNOME 51 runtime</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">1.1 ms</div>
+          <div class="metric-label">History Query</div>
+          <div class="metric-note">Keyset paging on a 100,000-row SQLite DB</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">1.7 ms</div>
+          <div class="metric-label">JSON Tree Mount</div>
+          <div class="metric-note">Lazy virtualized view on 2.32 MB JSON</div>
+        </div>
+      </div>
+      <p class="metrics-footnote">
+        Full benchmarks in <a href="https://github.com/yashG0/reqlab/blob/main/docs/performance.md" target="_blank" rel="noopener">docs/performance.md</a>.
+      </p>
+    </section>
+
     <!-- Honest Comparison -->
     <section class="compare-section container">
       <div class="section-head">
@@ -257,7 +258,7 @@
             </tr>
             <tr>
               <td>Package Size</td>
-              <td class="col-reqlab"><strong>991 KB</strong> Flatpak</td>
+              <td class="col-reqlab"><strong>991 KB</strong> bundle, plus the shared GNOME runtime</td>
               <td>150 – 400 MB+</td>
             </tr>
             <tr>
@@ -343,6 +344,7 @@ reqlab</code></pre>
       </div>
       <div class="footer-links">
         <a href="https://github.com/yashG0/reqlab" target="_blank" rel="noopener">GitHub</a>
+        <a href="docs.html">Documentation</a>
         <a href="https://github.com/yashG0/reqlab/releases" target="_blank" rel="noopener">Releases</a>
         <a href="https://github.com/yashG0/reqlab/issues" target="_blank" rel="noopener">Report Issue</a>
         <a href="https://github.com/yashG0/reqlab/blob/main/docs/performance.md" target="_blank" rel="noopener">Benchmarks</a>
