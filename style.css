@@ -399,7 +399,7 @@ a:hover {
   border-radius: var(--radius);
   overflow: hidden;
   border: 1px solid var(--border);
-  background: var(--surface);
+  background: var(--surface-subtle);
   box-shadow: var(--shadow-shot);
 }
 
@@ -407,6 +407,8 @@ a:hover {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 1247 / 830;
+  object-fit: cover;
   transition: opacity 0.16s ease;
 }
 

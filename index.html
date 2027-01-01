@@ -57,6 +57,14 @@
   </script>
 
   <link rel="icon" type="image/svg+xml" href="assets/reqlab.svg" />
+  <link
+    rel="preload"
+    as="image"
+    type="image/webp"
+    imagesrcset="assets/dark-workbench-640.webp 640w, assets/dark-workbench.webp 1247w"
+    imagesizes="(max-width: 980px) calc(100vw - 32px), 680px"
+    fetchpriority="high"
+  />
   <link rel="stylesheet" href="style.css" />
   <script>
     (function () {
@@ -156,25 +164,28 @@
           <button
             type="button"
             class="screenshot-frame shot-trigger"
-            data-full="assets/dark-workbench.png"
+            data-full="assets/dark-workbench.webp"
             data-caption="ReqLab v2.3.0 request workbench running natively on GNOME"
             aria-label="Enlarge ReqLab request workbench screenshot"
           >
             <img
               id="hero-shot"
-              src="assets/dark-workbench.png"
+              src="assets/dark-workbench.webp"
+              srcset="assets/dark-workbench-640.webp 640w, assets/dark-workbench.webp 1247w"
+              sizes="(max-width: 980px) calc(100vw - 32px), 680px"
               alt="ReqLab request workbench running on GNOME in dark mode showing query parameters, HTTP status badge, formatted JSON response, and sidebar navigation"
               width="1247"
               height="830"
               loading="eager"
-              decoding="async"
+              decoding="sync"
+              fetchpriority="high"
             />
           </button>
           <div class="hero-media-bar">
             <span class="caption-text" id="hero-shot-caption">Request workbench on GNOME — click to enlarge</span>
             <div class="theme-switch-inline" role="group" aria-label="Screenshot appearance">
-              <button class="inline-tab active" type="button" data-hero-src="assets/dark-workbench.png" data-hero-alt="ReqLab request workbench running on GNOME in dark mode" data-hero-caption="Adwaita Dark appearance — click to enlarge">Dark</button>
-              <button class="inline-tab" type="button" data-hero-src="assets/light-workbench.png" data-hero-alt="ReqLab request workbench running on GNOME in light mode" data-hero-caption="Adwaita Light appearance — click to enlarge">Light</button>
+              <button class="inline-tab active" type="button" data-hero-src="assets/dark-workbench.webp" data-hero-srcset="assets/dark-workbench-640.webp 640w, assets/dark-workbench.webp 1247w" data-hero-alt="ReqLab request workbench running on GNOME in dark mode" data-hero-caption="Adwaita Dark appearance — click to enlarge">Dark</button>
+              <button class="inline-tab" type="button" data-hero-src="assets/light-workbench.webp" data-hero-srcset="assets/light-workbench-640.webp 640w, assets/light-workbench.webp 1247w" data-hero-alt="ReqLab request workbench running on GNOME in light mode" data-hero-caption="Adwaita Light appearance — click to enlarge">Light</button>
             </div>
           </div>
         </figure>
@@ -295,17 +306,20 @@
           <button
             type="button"
             class="screenshot-frame shot-trigger"
-            data-full="assets/light-workbench.png"
+            data-full="assets/light-workbench.webp"
             data-caption="Light mode request workbench following your GNOME style preference and accent color"
             aria-label="Enlarge light mode request workbench screenshot"
           >
             <img
-              src="assets/light-workbench.png"
+              src="assets/light-workbench.webp"
+              srcset="assets/light-workbench-640.webp 640w, assets/light-workbench.webp 1247w"
+              sizes="(max-width: 980px) calc(100vw - 32px), 620px"
               alt="ReqLab request workbench in light mode displaying formatted JSON output with line numbers and syntax highlighting"
               width="1247"
               height="830"
               loading="lazy"
               decoding="async"
+              fetchpriority="low"
             />
           </button>
           <figcaption>Light mode follows your GNOME style preference and accent color.</figcaption>
@@ -324,8 +338,8 @@
             <li><strong>History:</strong> day-grouped request log with keyset pagination, method and status filters, repeat count badges, and undoable delete toasts.</li>
           </ul>
           <div class="media-toggle" role="tablist" aria-label="Switch organization screenshot">
-            <button class="inline-tab active" role="tab" aria-selected="true" data-target="org-shot" data-src="assets/collections.png" data-alt="ReqLab Collections view with nested folders, request list, and search" data-caption="Collections with nested folders and contextual actions">Collections</button>
-            <button class="inline-tab" role="tab" aria-selected="false" data-target="org-shot" data-src="assets/history.png" data-alt="ReqLab History view grouped by day with status chips, timestamps, and filters" data-caption="Day-grouped history with method and status filters">History</button>
+            <button class="inline-tab active" role="tab" aria-selected="true" data-target="org-shot" data-src="assets/collections.webp" data-srcset="assets/collections-640.webp 640w, assets/collections.webp 1247w" data-alt="ReqLab Collections view with nested folders, request list, and search" data-caption="Collections with nested folders and contextual actions">Collections</button>
+            <button class="inline-tab" role="tab" aria-selected="false" data-target="org-shot" data-src="assets/history.webp" data-srcset="assets/history-640.webp 640w, assets/history.webp 1247w" data-alt="ReqLab History view grouped by day with status chips, timestamps, and filters" data-caption="Day-grouped history with method and status filters">History</button>
           </div>
         </div>
         <figure class="showcase-media">
@@ -333,18 +347,21 @@
             type="button"
             class="screenshot-frame shot-trigger"
             id="org-shot-trigger"
-            data-full="assets/collections.png"
+            data-full="assets/collections.webp"
             data-caption="Collections with nested folders and contextual actions"
             aria-label="Enlarge Collections or History screenshot"
           >
             <img
               id="org-shot"
-              src="assets/collections.png"
+              src="assets/collections.webp"
+              srcset="assets/collections-640.webp 640w, assets/collections.webp 1247w"
+              sizes="(max-width: 980px) calc(100vw - 32px), 620px"
               alt="ReqLab Collections view with nested folders, request list, and search"
               width="1247"
               height="830"
               loading="lazy"
               decoding="async"
+              fetchpriority="low"
             />
           </button>
           <figcaption id="org-shot-caption">Collections with nested folders and contextual actions.</figcaption>
@@ -367,17 +384,20 @@
           <button
             type="button"
             class="screenshot-frame shot-trigger"
-            data-full="assets/environments.png"
+            data-full="assets/environments.webp"
             data-caption="Structured environment editor with inline editing and masked secret values"
             aria-label="Enlarge Environments editor screenshot"
           >
             <img
-              src="assets/environments.png"
+              src="assets/environments.webp"
+              srcset="assets/environments-640.webp 640w, assets/environments.webp 1247w"
+              sizes="(max-width: 980px) calc(100vw - 32px), 620px"
               alt="ReqLab Environments editor showing variable names, Text and Secret badges, masked values, and visibility toggle"
               width="1247"
               height="830"
               loading="lazy"
               decoding="async"
+              fetchpriority="low"
             />
           </button>
           <figcaption>Structured environment editor with inline editing and masked secret values.</figcaption>
@@ -397,9 +417,9 @@
             <li><strong>Assertions:</strong> validate status codes, response time, headers, JSON paths, or body contents with live pass/fail badges.</li>
           </ul>
           <div class="media-toggle" role="tablist" aria-label="Switch deep-inspection screenshot">
-            <button class="inline-tab active" role="tab" aria-selected="true" data-target="inspect-shot" data-src="assets/json-tree.webp" data-alt="ReqLab v2.3.0 virtualized JSON Tree response viewer showing semantic colors and per-row copy icons" data-caption="Virtualized JSON Tree tab with per-row copy and Collapse All">JSON Tree</button>
-            <button class="inline-tab" role="tab" aria-selected="false" data-target="inspect-shot" data-src="assets/auth-body.webp" data-alt="ReqLab v2.3.0 Auth tab configured with masked Bearer token backed by libsecret" data-caption="Auth tab with masked Bearer token stored via libsecret">Auth</button>
-            <button class="inline-tab" role="tab" aria-selected="false" data-target="inspect-shot" data-src="assets/assertions-extract.webp" data-alt="ReqLab v2.3.0 Assertions tab showing 2/2 passing status and JSON path checks" data-caption="Assertions tab showing 2/2 passing status and JSON path rules">Assertions</button>
+            <button class="inline-tab active" role="tab" aria-selected="true" data-target="inspect-shot" data-src="assets/json-tree.webp" data-srcset="assets/json-tree-640.webp 640w, assets/json-tree.webp 1240w" data-alt="ReqLab v2.3.0 virtualized JSON Tree response viewer showing semantic colors and per-row copy icons" data-caption="Virtualized JSON Tree tab with per-row copy and Collapse All">JSON Tree</button>
+            <button class="inline-tab" role="tab" aria-selected="false" data-target="inspect-shot" data-src="assets/auth-body.webp" data-srcset="assets/auth-body-640.webp 640w, assets/auth-body.webp 1240w" data-alt="ReqLab v2.3.0 Auth tab configured with masked Bearer token backed by libsecret" data-caption="Auth tab with masked Bearer token stored via libsecret">Auth</button>
+            <button class="inline-tab" role="tab" aria-selected="false" data-target="inspect-shot" data-src="assets/assertions-extract.webp" data-srcset="assets/assertions-extract-640.webp 640w, assets/assertions-extract.webp 1240w" data-alt="ReqLab v2.3.0 Assertions tab showing 2/2 passing status and JSON path checks" data-caption="Assertions tab showing 2/2 passing status and JSON path rules">Assertions</button>
           </div>
         </div>
         <figure class="showcase-media">
@@ -414,11 +434,14 @@
             <img
               id="inspect-shot"
               src="assets/json-tree.webp"
+              srcset="assets/json-tree-640.webp 640w, assets/json-tree.webp 1240w"
+              sizes="(max-width: 980px) calc(100vw - 32px), 620px"
               alt="ReqLab v2.3.0 virtualized JSON Tree response viewer showing semantic colors and per-row copy icons"
               width="1240"
               height="820"
               loading="lazy"
               decoding="async"
+              fetchpriority="low"
             />
           </button>
           <figcaption id="inspect-shot-caption">Virtualized JSON Tree tab with per-row copy and Collapse All.</figcaption>

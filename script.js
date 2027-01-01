@@ -49,34 +49,59 @@
     });
   }
 
+  // Lightweight image prefetch helper (respects Data Saver / 2G)
+  const prefetched = new Set();
+  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  const saveData = Boolean(conn && (conn.saveData || /2g/.test(conn.effectiveType || '')));
+  function prefetchImage(src, srcset, sizes) {
+    if (!src || saveData || prefetched.has(src)) return;
+    prefetched.add(src);
+    const img = new Image();
+    if (sizes) img.sizes = sizes;
+    if (srcset) img.srcset = srcset;
+    img.src = src;
+  }
+
+  function swapResponsiveImage(imgEl, src, srcset, alt, captionEl, caption, triggerEl) {
+    if (!imgEl || !src) return;
+    const loader = new Image();
+    if (imgEl.sizes) loader.sizes = imgEl.sizes;
+    if (srcset) loader.srcset = srcset;
+    imgEl.classList.add('fading');
+    loader.onload = function () {
+      if (srcset) imgEl.setAttribute('srcset', srcset);
+      else imgEl.removeAttribute('srcset');
+      imgEl.src = src;
+      imgEl.alt = alt;
+      if (captionEl) captionEl.textContent = caption;
+      if (triggerEl) {
+        triggerEl.setAttribute('data-full', src);
+        triggerEl.setAttribute('data-caption', caption);
+      }
+      imgEl.classList.remove('fading');
+    };
+    loader.onerror = function () {
+      imgEl.classList.remove('fading');
+    };
+    loader.src = src;
+  }
+
   // Hero Dark/Light screenshot switcher
   const heroShot = document.getElementById('hero-shot');
   const heroCaption = document.getElementById('hero-shot-caption');
   const heroTrigger = heroShot ? heroShot.closest('.shot-trigger') : null;
   const heroBtns = document.querySelectorAll('[data-hero-src]');
   heroBtns.forEach(function (btn) {
+    const src = btn.getAttribute('data-hero-src');
+    const srcset = btn.getAttribute('data-hero-srcset') || '';
+    const onIntent = function () { prefetchImage(src, srcset, heroShot ? heroShot.sizes : ''); };
+    btn.addEventListener('pointerenter', onIntent, { once: true });
+    btn.addEventListener('focus', onIntent, { once: true });
     btn.addEventListener('click', function () {
-      const src = btn.getAttribute('data-hero-src');
       const alt = btn.getAttribute('data-hero-alt') || '';
       const caption = btn.getAttribute('data-hero-caption') || '';
-      if (!heroShot || !src) return;
-
-      heroBtns.forEach(function (b) {
-        b.classList.toggle('active', b === btn);
-      });
-      heroShot.classList.add('fading');
-      const img = new Image();
-      img.onload = function () {
-        heroShot.src = src;
-        heroShot.alt = alt;
-        if (heroCaption) heroCaption.textContent = caption;
-        if (heroTrigger) {
-          heroTrigger.setAttribute('data-full', src);
-          heroTrigger.setAttribute('data-caption', caption);
-        }
-        heroShot.classList.remove('fading');
-      };
-      img.src = src;
+      heroBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+      swapResponsiveImage(heroShot, src, srcset, alt, heroCaption, caption, heroTrigger);
     });
   });
 
@@ -121,12 +146,16 @@
   document.querySelectorAll('.media-toggle').forEach(function (group) {
     const btns = group.querySelectorAll('[data-target]');
     btns.forEach(function (btn) {
+      const targetId = btn.getAttribute('data-target');
+      const src = btn.getAttribute('data-src');
+      const srcset = btn.getAttribute('data-srcset') || '';
+      const targetImg = targetId ? document.getElementById(targetId) : null;
+      const onIntent = function () { prefetchImage(src, srcset, targetImg ? targetImg.sizes : ''); };
+      btn.addEventListener('pointerenter', onIntent, { once: true });
+      btn.addEventListener('focus', onIntent, { once: true });
       btn.addEventListener('click', function () {
-        const targetId = btn.getAttribute('data-target');
-        const src = btn.getAttribute('data-src');
         const alt = btn.getAttribute('data-alt') || '';
         const caption = btn.getAttribute('data-caption') || '';
-        const targetImg = targetId ? document.getElementById(targetId) : null;
         const targetCap = targetId ? document.getElementById(targetId + '-caption') : null;
         const targetTrigger = targetImg ? targetImg.closest('.shot-trigger') : null;
         if (!targetImg || !src) return;
@@ -136,19 +165,7 @@
           b.classList.toggle('active', active);
           b.setAttribute('aria-selected', String(active));
         });
-        targetImg.classList.add('fading');
-        const img = new Image();
-        img.onload = function () {
-          targetImg.src = src;
-          targetImg.alt = alt;
-          if (targetCap) targetCap.textContent = caption;
-          if (targetTrigger) {
-            targetTrigger.setAttribute('data-full', src);
-            targetTrigger.setAttribute('data-caption', caption);
-          }
-          targetImg.classList.remove('fading');
-        };
-        img.src = src;
+        swapResponsiveImage(targetImg, src, srcset, alt, targetCap, caption, targetTrigger);
       });
     });
   });
