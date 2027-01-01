@@ -451,74 +451,68 @@
       </article>
     </section>
 
-    <!-- Capabilities: 5 focused typographic groups -->
+    <!-- Capabilities: concise, balanced 3×2 scannable grid -->
     <section class="section section-alt" id="capabilities">
       <div class="container">
         <div class="section-header">
           <p class="eyebrow">Capabilities</p>
           <h2>Built for practical HTTP testing</h2>
-          <p class="section-lead">ReqLab keeps its scope narrow so every built-in feature stays fast, transparent, and predictable.</p>
+          <p class="section-lead">Everything needed for daily REST API work — without bloat. Full technical details live in the <a href="docs.html">docs</a>.</p>
         </div>
 
         <div class="cap-columns">
           <div class="cap-group">
             <h3>Networking &amp; Safety</h3>
-            <dl>
-              <dt>Persistent async HTTP loop</dt>
-              <dd>One owned <code>httpx</code> event loop with connection reuse, streaming reads, wall-clock deadlines, and isolated per-tab cancellation.</dd>
-              <dt>Spill-to-disk for large bodies</dt>
-              <dd>Responses over 10 MB stream to a temp file and clean up automatically when replaced, when the tab closes, or on app exit.</dd>
-              <dt>Cookies &amp; multipart safety</dt>
-              <dd>Optional <em>Store Cookies</em> toggle, <em>Clear Cookies</em> action, repeated-key multipart encoding, and clear missing-file errors.</dd>
-            </dl>
-          </div>
-
-          <div class="cap-group">
-            <h3>Assertions &amp; Chaining</h3>
-            <dl>
-              <dt>Response assertions</dt>
-              <dd>Verify status code, elapsed time, headers, JSON paths, or body contents inside each request tab with pass/fail counts.</dd>
-              <dt>Variable extraction</dt>
-              <dd>Capture JSON path or header values into the active environment, with a lock toggle to store tokens in <code>libsecret</code>.</dd>
-              <dt>Import &amp; export</dt>
-              <dd>Import cURL, Postman Collection v2.1, or ReqLab JSON. Copy any request as cURL; export collections redacted by default.</dd>
-            </dl>
+            <ul class="cap-list">
+              <li>Single persistent <code>httpx</code> loop with per-tab cancel</li>
+              <li>Bodies over 10 MB stream to disk and auto-clean</li>
+              <li>Optional cookie persistence, clear-all, and multipart support</li>
+            </ul>
           </div>
 
           <div class="cap-group">
             <h3>Response Inspection</h3>
-            <dl>
-              <dt>Language-aware formatting</dt>
-              <dd>Formats JSON, JSON Lines (<code>application/jsonl</code>), HTML, XML, SVG, CSS, and form bodies; highlights JS, TS, YAML, Markdown, SQL, and Shell.</dd>
-              <dt>Structured viewer tabs</dt>
-              <dd>Virtualized JSON <em>Tree</em> (up to 5 MB), native image <em>Preview</em>, CSV/TSV <em>Table</em>, two-column <em>Headers</em> with copy, and <em>Cookies</em>.</dd>
-              <dt>Fast find &amp; wrap guards</dt>
-              <dd>Debounced <code>Ctrl+F</code> search with match counts and automatic wrap disabling on very long minified lines.</dd>
-            </dl>
+            <ul class="cap-list">
+              <li>Auto-formats JSON, JSON Lines, HTML, XML, SVG, and CSS</li>
+              <li>JSON Tree, image Preview, CSV Table, Headers, and Cookies</li>
+              <li>Debounced <code>Ctrl+F</code> search and wrap guards for minified lines</li>
+            </ul>
           </div>
 
           <div class="cap-group">
-            <h3>Collections &amp; Environments</h3>
-            <dl>
-              <dt>Nested SQLite collections</dt>
-              <dd>Local WAL-mode SQLite storage for folders and saved requests, with duplication, rename, search, and blob-free summary queries.</dd>
-              <dt>Indexed request history</dt>
-              <dd>Day-grouped history with keyset paging, method and status filters, repeat counts, and undoable delete actions.</dd>
-              <dt>Keyring-backed secrets</dt>
-              <dd>Secret variables, Auth credentials, and sensitive saved request fields use <code>libsecret</code>; history masks secrets automatically.</dd>
-            </dl>
+            <h3>Assertions &amp; Chaining</h3>
+            <ul class="cap-list">
+              <li>Check status, timing, headers, JSON paths, or body text</li>
+              <li>Extract response values directly into environment variables</li>
+              <li>Import cURL, Postman v2.1, or JSON; export redacted</li>
+            </ul>
+          </div>
+
+          <div class="cap-group">
+            <h3>Collections &amp; History</h3>
+            <ul class="cap-list">
+              <li>Local SQLite folders with search, rename, and duplicate</li>
+              <li>Day-grouped history with method and status filters</li>
+              <li>Keyring-backed secrets (<code>libsecret</code>) and history masking</li>
+            </ul>
           </div>
 
           <div class="cap-group">
             <h3>Desktop Integration</h3>
-            <dl>
-              <dt>Multi-tab workbench</dt>
-              <dd>Independent request, response, loading, and error states per tab. Duplicate, close other/right/all, or reopen closed tabs.</dd>
-              <dt>Adaptive GNOME UI</dt>
-              <dd>Collapsible sidebar, persisted vertical divider, System/Light/Dark themes, optional code ligatures, and grouped Shortcuts dialog.</dd>
-              <dt>Intentional scope limits</dt>
-              <dd>REST/HTTP only. GraphQL, WebSockets, gRPC, and pre-request scripting are not included in v2.3.0.</dd>
-            </dl>
+            <ul class="cap-list">
+              <li>Independent request tabs with reopen closed tab</li>
+              <li>Adaptive sidebar, light/dark themes, and saved split divider</li>
+              <li>Full keyboard shortcuts (<code>Ctrl+Enter</code>, <code>Ctrl+L</code>, <code>Ctrl+K</code>)</li>
+            </ul>
+          </div>
+
+          <div class="cap-group cap-limits">
+            <h3>Current Limits</h3>
+            <ul class="cap-list">
+              <li>REST and HTTP workflows only in v2.3.0</li>
+              <li>No GraphQL, WebSockets, or gRPC yet</li>
+              <li>No pre-request JavaScript scripting</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -680,29 +674,29 @@
       <div class="section-header">
         <p class="eyebrow">Installation</p>
         <h2>Install ReqLab on Linux</h2>
-        <p class="section-lead">Flatpak is recommended for consistent GTK4, Libadwaita, and <code>GtkSourceView 5</code> versions across distributions.</p>
+        <p class="section-lead">Free, open source, and offline-ready. Works on Ubuntu, Fedora, Arch, Mint, and most x86_64 Linux desktops.</p>
       </div>
 
       <div class="install-layout">
         <div class="install-method recommended">
           <div class="install-head">
             <div>
-              <h3>Flatpak Bundle <span class="badge-rec">Recommended</span></h3>
-              <p>Isolated runtime (<code>org.gnome.Platform//51</code>) with SHA256-pinned <code>httpx</code> wheels.</p>
+              <h3>Flatpak <span class="badge-rec">Recommended</span></h3>
+              <p>Easiest option — includes everything needed with no sudo.</p>
             </div>
             <a class="btn btn-primary btn-sm" href="https://github.com/yashG0/reqlab/releases/download/v2.3.0/ReqLab-x86_64.flatpak">
-              Download .flatpak (996 KB)
+              Download Flatpak (996 KB)
             </a>
           </div>
-          <p class="install-step">1. Click Download above to save <code>ReqLab-x86_64.flatpak</code>, then open a terminal in your Downloads folder and run:</p>
+          <p class="install-step">After downloading, open a terminal and paste:</p>
           <div class="code-box">
-            <pre><code>flatpak install --user ReqLab-x86_64.flatpak
-flatpak run me.yashgaurkar.ReqLab</code></pre>
-            <button class="copy-btn" type="button" aria-label="Copy Flatpak install commands">Copy</button>
+            <pre><code>cd ~/Downloads &amp;&amp; flatpak install --user ReqLab-x86_64.flatpak</code></pre>
+            <button class="copy-btn" type="button" aria-label="Copy Flatpak install command">Copy</button>
           </div>
-          <p class="install-note">Line 1 installs ReqLab for your user account only (no sudo required). Line 2 launches it; it will also appear in your application menu.</p>
+          <p class="install-note">Then launch <strong>ReqLab</strong> from your app menu. <a href="https://flatpak.org/setup/" target="_blank" rel="noopener">Don&rsquo;t have Flatpak?</a></p>
           <details class="checksum-details">
-            <summary>Release notes &amp; SHA-256 checksums</summary>
+            <summary>Technical details, release notes &amp; SHA-256</summary>
+            <p class="install-note">Uses the shared <code>org.gnome.Platform//51</code> runtime with SHA256-pinned pure-Python <code>httpx</code> wheels. To launch from terminal: <code>flatpak run me.yashgaurkar.ReqLab</code>.</p>
             <dl class="checksum-list">
               <div>
                 <dt>ReqLab-x86_64.flatpak</dt>
@@ -717,46 +711,48 @@ flatpak run me.yashgaurkar.ReqLab</code></pre>
           </details>
         </div>
 
-        <div class="install-secondary-grid">
-          <div class="install-method">
-            <div class="install-head">
-              <div>
-                <h3>AppImage</h3>
-                <p>Single portable file for x86_64 Linux.</p>
+        <details class="other-install-options">
+          <summary>Other install options (AppImage &amp; Build from Source)</summary>
+          <div class="install-secondary-grid">
+            <div class="install-method">
+              <div class="install-head">
+                <div>
+                  <h3>AppImage</h3>
+                  <p>Portable single file (x86_64).</p>
+                </div>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/yashG0/reqlab/releases/download/v2.3.0/ReqLab-x86_64.AppImage">
+                  Download (1.0 MB)
+                </a>
               </div>
-              <a class="btn btn-secondary btn-sm" href="https://github.com/yashG0/reqlab/releases/download/v2.3.0/ReqLab-x86_64.AppImage">
-                Download (1.0 MB)
-              </a>
-            </div>
-            <div class="code-box">
-              <pre><code>chmod +x ReqLab-x86_64.AppImage
+              <div class="code-box">
+                <pre><code>cd ~/Downloads
+chmod +x ReqLab-x86_64.AppImage
 ./ReqLab-x86_64.AppImage</code></pre>
-              <button class="copy-btn" type="button" aria-label="Copy AppImage commands">Copy</button>
-            </div>
-            <p class="install-note">Uses host GTK4/Libadwaita libraries, so compatibility can vary between distros.</p>
-          </div>
-
-          <div class="install-method">
-            <div class="install-head">
-              <div>
-                <h3>Build from Source</h3>
-                <p>Meson + Ninja (needs Python 3, GTK4, Libadwaita, <code>httpx</code>, <code>libsecret</code>).</p>
+                <button class="copy-btn" type="button" aria-label="Copy AppImage commands">Copy</button>
               </div>
-              <a class="btn btn-secondary btn-sm" href="https://github.com/yashG0/reqlab" target="_blank" rel="noopener">
-                Source Repo
-              </a>
+              <p class="install-note">Uses your system GTK4 &amp; Libadwaita libraries.</p>
             </div>
-            <div class="code-box">
-              <pre><code>git clone https://github.com/yashG0/reqlab.git
-cd reqlab
+
+            <div class="install-method">
+              <div class="install-head">
+                <div>
+                  <h3>Build from Source</h3>
+                  <p>Meson + Ninja (native install).</p>
+                </div>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/yashG0/reqlab" target="_blank" rel="noopener">
+                  Source Repo
+                </a>
+              </div>
+              <div class="code-box">
+                <pre><code>git clone https://github.com/yashG0/reqlab.git &amp;&amp; cd reqlab
 meson setup build --prefix=/usr/local
-meson compile -C build
-sudo meson install -C build</code></pre>
-              <button class="copy-btn" type="button" aria-label="Copy Meson build commands">Copy</button>
+meson compile -C build &amp;&amp; sudo meson install -C build</code></pre>
+                <button class="copy-btn" type="button" aria-label="Copy Meson build commands">Copy</button>
+              </div>
+              <p class="install-note">Needs Python 3, GTK4, Libadwaita, <code>httpx</code>, and <code>libsecret</code>.</p>
             </div>
-            <p class="install-note">Optional: install <code>gtksourceview5</code> for syntax highlighting and <code>jetbrains-mono</code> for code views.</p>
           </div>
-        </div>
+        </details>
       </div>
     </section>
 
