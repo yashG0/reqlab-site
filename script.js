@@ -52,6 +52,7 @@
   // Hero Dark/Light screenshot switcher
   const heroShot = document.getElementById('hero-shot');
   const heroCaption = document.getElementById('hero-shot-caption');
+  const heroTrigger = heroShot ? heroShot.closest('.shot-trigger') : null;
   const heroBtns = document.querySelectorAll('[data-hero-src]');
   heroBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -69,6 +70,10 @@
         heroShot.src = src;
         heroShot.alt = alt;
         if (heroCaption) heroCaption.textContent = caption;
+        if (heroTrigger) {
+          heroTrigger.setAttribute('data-full', src);
+          heroTrigger.setAttribute('data-caption', caption);
+        }
         heroShot.classList.remove('fading');
       };
       img.src = src;
@@ -85,6 +90,7 @@
       const caption = btn.getAttribute('data-caption') || '';
       const targetImg = targetId ? document.getElementById(targetId) : null;
       const targetCap = targetId ? document.getElementById(targetId + '-caption') : null;
+      const targetTrigger = targetImg ? targetImg.closest('.shot-trigger') : null;
       if (!targetImg || !src) return;
 
       orgBtns.forEach(function (b) {
@@ -98,25 +104,106 @@
         targetImg.src = src;
         targetImg.alt = alt;
         if (targetCap) targetCap.textContent = caption;
+        if (targetTrigger) {
+          targetTrigger.setAttribute('data-full', src);
+          targetTrigger.setAttribute('data-caption', caption);
+        }
         targetImg.classList.remove('fading');
       };
       img.src = src;
     });
   });
 
-  // Copy buttons for code blocks
+  // Accessible screenshot lightbox (<dialog>) with keyboard navigation
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxCaption = document.getElementById('lightbox-caption');
+  const lightboxCount = document.getElementById('lightbox-count');
+  const lightboxPrev = document.getElementById('lightbox-prev');
+  const lightboxNext = document.getElementById('lightbox-next');
+  const lightboxClose = document.getElementById('lightbox-close');
+  const shotTriggers = Array.from(document.querySelectorAll('.shot-trigger'));
+  let currentShot = -1;
+  let lastTrigger = null;
+
+  function showShot(index) {
+    if (!shotTriggers.length || !lightboxImg) return;
+    currentShot = (index + shotTriggers.length) % shotTriggers.length;
+    const trigger = shotTriggers[currentShot];
+    const thumb = trigger.querySelector('img');
+    const src = trigger.getAttribute('data-full') || (thumb ? thumb.src : '');
+    const caption = trigger.getAttribute('data-caption') || '';
+    lightboxImg.src = src;
+    lightboxImg.alt = thumb ? thumb.alt : caption;
+    if (lightboxCaption) lightboxCaption.textContent = caption;
+    if (lightboxCount) lightboxCount.textContent = (currentShot + 1) + ' / ' + shotTriggers.length;
+  }
+
+  if (lightbox && lightboxImg && lightboxClose && typeof lightbox.showModal === 'function') {
+    shotTriggers.forEach(function (trigger, idx) {
+      trigger.addEventListener('click', function () {
+        lastTrigger = trigger;
+        showShot(idx);
+        lightbox.showModal();
+        lightboxClose.focus();
+      });
+    });
+    if (lightboxPrev) {
+      lightboxPrev.addEventListener('click', function () { showShot(currentShot - 1); });
+    }
+    if (lightboxNext) {
+      lightboxNext.addEventListener('click', function () { showShot(currentShot + 1); });
+    }
+    lightbox.addEventListener('keydown', function (ev) {
+      if (ev.key === 'ArrowLeft') {
+        ev.preventDefault();
+        showShot(currentShot - 1);
+      } else if (ev.key === 'ArrowRight') {
+        ev.preventDefault();
+        showShot(currentShot + 1);
+      }
+    });
+    lightboxClose.addEventListener('click', function () { lightbox.close(); });
+    lightbox.addEventListener('click', function (ev) {
+      if (ev.target === lightbox) lightbox.close();
+    });
+    lightbox.addEventListener('close', function () {
+      lightboxImg.removeAttribute('src');
+      if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+      lastTrigger = null;
+    });
+  }
+
+  // Copy buttons for code blocks (with fallback if Clipboard API is unavailable)
   document.querySelectorAll('.copy-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
       const pre = btn.parentElement && btn.parentElement.querySelector('pre');
-      if (!pre || !navigator.clipboard) return;
-      navigator.clipboard.writeText(pre.textContent.trim()).then(function () {
-        const prev = btn.textContent;
+      if (!pre) return;
+      const text = pre.textContent.trim();
+      const prev = btn.textContent;
+      function done() {
         btn.textContent = 'Copied';
         announce('Commands copied to clipboard');
         setTimeout(function () {
           btn.textContent = prev;
         }, 1400);
-      });
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () {});
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          done();
+        } catch (e) {}
+        document.body.removeChild(ta);
+      }
     });
   });
 })();

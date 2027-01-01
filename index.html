@@ -78,6 +78,7 @@
       </a>
 
       <nav class="nav" id="primary-nav" aria-label="Primary navigation">
+        <a href="#demo">Demo</a>
         <a href="#showcase">Showcase</a>
         <a href="#capabilities">Capabilities</a>
         <a href="#performance">Performance</a>
@@ -108,6 +109,7 @@
     </div>
 
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+      <a href="#demo">Demo</a>
       <a href="#showcase">Showcase</a>
       <a href="#capabilities">Capabilities</a>
       <a href="#performance">Performance</a>
@@ -137,8 +139,8 @@
           </p>
 
           <div class="hero-actions">
-            <a class="btn btn-primary" href="https://github.com/yashG0/reqlab/releases/tag/v2.3.0" target="_blank" rel="noopener">
-              Download v2.3.0
+            <a class="btn btn-primary" href="#install">
+              Download ReqLab
             </a>
             <a class="btn btn-secondary" href="https://github.com/yashG0/reqlab" target="_blank" rel="noopener">
               GitHub Repository
@@ -151,7 +153,13 @@
         </div>
 
         <figure class="hero-media">
-          <div class="screenshot-frame">
+          <button
+            type="button"
+            class="screenshot-frame shot-trigger"
+            data-full="assets/dark-workbench.png"
+            data-caption="ReqLab v2.3.0 request workbench running natively on GNOME"
+            aria-label="Enlarge ReqLab request workbench screenshot"
+          >
             <img
               id="hero-shot"
               src="assets/dark-workbench.png"
@@ -161,15 +169,96 @@
               loading="eager"
               decoding="async"
             />
-          </div>
+          </button>
           <div class="hero-media-bar">
-            <span class="caption-text" id="hero-shot-caption">Request workbench on GNOME</span>
+            <span class="caption-text" id="hero-shot-caption">Request workbench on GNOME — click to enlarge</span>
             <div class="theme-switch-inline" role="group" aria-label="Screenshot appearance">
-              <button class="inline-tab active" type="button" data-hero-src="assets/dark-workbench.png" data-hero-alt="ReqLab request workbench running on GNOME in dark mode" data-hero-caption="Adwaita Dark appearance">Dark</button>
-              <button class="inline-tab" type="button" data-hero-src="assets/light-workbench.png" data-hero-alt="ReqLab request workbench running on GNOME in light mode" data-hero-caption="Adwaita Light appearance">Light</button>
+              <button class="inline-tab active" type="button" data-hero-src="assets/dark-workbench.png" data-hero-alt="ReqLab request workbench running on GNOME in dark mode" data-hero-caption="Adwaita Dark appearance — click to enlarge">Dark</button>
+              <button class="inline-tab" type="button" data-hero-src="assets/light-workbench.png" data-hero-alt="ReqLab request workbench running on GNOME in light mode" data-hero-caption="Adwaita Light appearance — click to enlarge">Light</button>
             </div>
           </div>
         </figure>
+      </div>
+    </section>
+
+    <!-- Product Demonstration Video (ready for real Linux recording) -->
+    <section class="section section-alt" id="demo" aria-labelledby="demo-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Demo</p>
+          <h2 id="demo-heading">See ReqLab in action</h2>
+          <p class="section-lead">A short 30–45 second walkthrough recorded natively on Linux is queued for this slot — no fabricated clips or stock footage.</p>
+        </div>
+
+        <div class="demo-layout">
+          <div class="demo-stage">
+            <!--
+              Drop-in real recording when captured on Linux (WebM/MP4, muted, user-initiated):
+              <video controls preload="none" poster="assets/dark-workbench.png" width="1247" height="830"
+                     aria-label="ReqLab v2.3.0 workflow demonstration on Linux">
+                <source src="assets/reqlab-demo.webm" type="video/webm" />
+                <source src="assets/reqlab-demo.mp4" type="video/mp4" />
+                <track kind="captions" src="assets/reqlab-demo.vtt" srclang="en" label="English" />
+              </video>
+            -->
+            <div class="demo-placeholder" role="region" aria-label="Demonstration video pending real Linux screen recording">
+              <img
+                src="assets/dark-workbench.png"
+                alt="Preview frame of ReqLab v2.3.0 request workbench awaiting screen recording"
+                width="1247"
+                height="830"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="demo-overlay">
+                <span class="demo-status-badge">Recording coming soon</span>
+                <p>Real 30–45 s GNOME screen capture will replace this preview frame (<code>assets/reqlab-demo.mp4</code>).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-outline">
+            <h3>Planned workflow transcript</h3>
+            <p class="demo-outline-note">Keyboard-accessible outline of the recording steps.</p>
+            <ol class="demo-steps">
+              <li>
+                <span class="step-time">0:00</span>
+                <div>
+                  <strong>Configure a request</strong>
+                  <span>Open a new tab (<kbd>Ctrl</kbd>+<kbd>T</kbd>), focus the URL (<kbd>Ctrl</kbd>+<kbd>L</kbd>), and set method, headers, or JSON body.</span>
+                </div>
+              </li>
+              <li>
+                <span class="step-time">0:10</span>
+                <div>
+                  <strong>Send asynchronously</strong>
+                  <span>Press <kbd>Ctrl</kbd>+<kbd>Enter</kbd> and watch the status chip, duration, and response size appear without UI blocking.</span>
+                </div>
+              </li>
+              <li>
+                <span class="step-time">0:18</span>
+                <div>
+                  <strong>Inspect the response</strong>
+                  <span>Switch between Formatted, Raw, JSON Tree, Headers table, and Cookies tabs.</span>
+                </div>
+              </li>
+              <li>
+                <span class="step-time">0:28</span>
+                <div>
+                  <strong>Browse Collections &amp; History</strong>
+                  <span>Save the request, search folders, and reopen a past call from day-grouped history.</span>
+                </div>
+              </li>
+              <li>
+                <span class="step-time">0:36</span>
+                <div>
+                  <strong>Switch environments</strong>
+                  <span>Toggle active environment variables backed by <code>libsecret</code> with automatic cookie clearing.</span>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -178,7 +267,7 @@
       <div class="section-header">
         <p class="eyebrow">Product Tour</p>
         <h2>Focused on the everyday REST workflow</h2>
-        <p class="section-lead">Genuine screenshots from ReqLab running natively on Linux with GTK4 and Libadwaita.</p>
+        <p class="section-lead">Genuine screenshots from ReqLab running natively on Linux with GTK4 and Libadwaita. Click any capture to enlarge.</p>
       </div>
 
       <!-- Row 1: Request & Response -->
@@ -195,7 +284,13 @@
           </ul>
         </div>
         <figure class="showcase-media">
-          <div class="screenshot-frame">
+          <button
+            type="button"
+            class="screenshot-frame shot-trigger"
+            data-full="assets/light-workbench.png"
+            data-caption="Light mode request workbench following your GNOME style preference and accent color"
+            aria-label="Enlarge light mode request workbench screenshot"
+          >
             <img
               src="assets/light-workbench.png"
               alt="ReqLab request workbench in light mode displaying formatted JSON output with line numbers and syntax highlighting"
@@ -204,7 +299,7 @@
               loading="lazy"
               decoding="async"
             />
-          </div>
+          </button>
           <figcaption>Light mode follows your GNOME style preference and accent color.</figcaption>
         </figure>
       </article>
@@ -226,7 +321,14 @@
           </div>
         </div>
         <figure class="showcase-media">
-          <div class="screenshot-frame">
+          <button
+            type="button"
+            class="screenshot-frame shot-trigger"
+            id="org-shot-trigger"
+            data-full="assets/collections.png"
+            data-caption="Collections with nested folders and contextual actions"
+            aria-label="Enlarge Collections or History screenshot"
+          >
             <img
               id="org-shot"
               src="assets/collections.png"
@@ -236,7 +338,7 @@
               loading="lazy"
               decoding="async"
             />
-          </div>
+          </button>
           <figcaption id="org-shot-caption">Collections with nested folders and contextual actions.</figcaption>
         </figure>
       </article>
@@ -254,7 +356,13 @@
           </ul>
         </div>
         <figure class="showcase-media">
-          <div class="screenshot-frame">
+          <button
+            type="button"
+            class="screenshot-frame shot-trigger"
+            data-full="assets/environments.png"
+            data-caption="Structured environment editor with inline editing and masked secret values"
+            aria-label="Enlarge Environments editor screenshot"
+          >
             <img
               src="assets/environments.png"
               alt="ReqLab Environments editor showing variable names, Text and Secret badges, masked values, and visibility toggle"
@@ -263,19 +371,19 @@
               loading="lazy"
               decoding="async"
             />
-          </div>
+          </button>
           <figcaption>Structured environment editor with inline editing and masked secret values.</figcaption>
         </figure>
       </article>
     </section>
 
-    <!-- Capabilities: compact typographic groups (no identical card grid) -->
+    <!-- Capabilities: 5 focused typographic groups -->
     <section class="section section-alt" id="capabilities">
       <div class="container">
         <div class="section-header">
           <p class="eyebrow">Capabilities</p>
           <h2>Built for practical HTTP testing</h2>
-          <p class="section-lead">ReqLab keeps its scope narrow so every built-in feature stays fast and predictable.</p>
+          <p class="section-lead">ReqLab keeps its scope narrow so every built-in feature stays fast, transparent, and predictable.</p>
         </div>
 
         <div class="cap-columns">
@@ -285,9 +393,9 @@
               <dt>Persistent async HTTP loop</dt>
               <dd>One owned <code>httpx</code> event loop with connection reuse, streaming reads, wall-clock deadlines, and isolated per-tab cancellation.</dd>
               <dt>Spill-to-disk for large bodies</dt>
-              <dd>Responses over 10 MB stream to a temp file (keeping RAM flat) and clean up automatically when replaced, closed, or on exit.</dd>
-              <dt>Cookie &amp; multipart fidelity</dt>
-              <dd>Optional <em>Store Cookies</em> setting, <em>Clear Cookies</em> action, text-only multipart encoding, and clear errors for missing upload files.</dd>
+              <dd>Responses over 10 MB stream to a temp file and clean up automatically when replaced, when the tab closes, or on app exit.</dd>
+              <dt>Cookies &amp; multipart safety</dt>
+              <dd>Optional <em>Store Cookies</em> toggle, <em>Clear Cookies</em> action, repeated-key multipart encoding, and clear missing-file errors.</dd>
             </dl>
           </div>
 
@@ -295,11 +403,35 @@
             <h3>Assertions &amp; Chaining</h3>
             <dl>
               <dt>Response assertions</dt>
-              <dd>Check status code, elapsed time, headers, JSON paths, or body contents directly inside each request tab with pass/fail counts.</dd>
+              <dd>Verify status code, elapsed time, headers, JSON paths, or body contents inside each request tab with pass/fail counts.</dd>
               <dt>Variable extraction</dt>
-              <dd>Capture JSON path or header values from a response into the active environment, with a per-rule lock toggle to store tokens in <code>libsecret</code>.</dd>
+              <dd>Capture JSON path or header values into the active environment, with a lock toggle to store tokens in <code>libsecret</code>.</dd>
               <dt>Import &amp; export</dt>
-              <dd>Import cURL commands, Postman Collection v2.1 JSON, or ReqLab JSON. Copy any request as cURL; export collections redacted by default.</dd>
+              <dd>Import cURL, Postman Collection v2.1, or ReqLab JSON. Copy any request as cURL; export collections redacted by default.</dd>
+            </dl>
+          </div>
+
+          <div class="cap-group">
+            <h3>Response Inspection</h3>
+            <dl>
+              <dt>Language-aware formatting</dt>
+              <dd>Formats JSON, JSON Lines (<code>application/jsonl</code>), HTML, XML, SVG, CSS, and form bodies; highlights JS, TS, YAML, Markdown, SQL, and Shell.</dd>
+              <dt>Structured viewer tabs</dt>
+              <dd>Virtualized JSON <em>Tree</em> (up to 5 MB), native image <em>Preview</em>, CSV/TSV <em>Table</em>, two-column <em>Headers</em> with copy, and <em>Cookies</em>.</dd>
+              <dt>Fast find &amp; wrap guards</dt>
+              <dd>Debounced <code>Ctrl+F</code> search with match counts and automatic wrap disabling on very long minified lines.</dd>
+            </dl>
+          </div>
+
+          <div class="cap-group">
+            <h3>Collections &amp; Environments</h3>
+            <dl>
+              <dt>Nested SQLite collections</dt>
+              <dd>Local WAL-mode SQLite storage for folders and saved requests, with duplication, rename, search, and blob-free summary queries.</dd>
+              <dt>Indexed request history</dt>
+              <dd>Day-grouped history with keyset paging, method and status filters, repeat counts, and undoable delete actions.</dd>
+              <dt>Keyring-backed secrets</dt>
+              <dd>Secret variables, Auth credentials, and sensitive saved request fields use <code>libsecret</code>; history masks secrets automatically.</dd>
             </dl>
           </div>
 
@@ -307,9 +439,9 @@
             <h3>Desktop Integration</h3>
             <dl>
               <dt>Multi-tab workbench</dt>
-              <dd>Independent request, response, loading, and error states per tab. Duplicate, close other/right/all, or reopen recently closed tabs.</dd>
-              <dt>Adaptive layout &amp; shortcuts</dt>
-              <dd>Collapsible sidebar, live-saved vertical divider, System/Light/Dark themes, optional code ligatures, and grouped Shortcuts dialog.</dd>
+              <dd>Independent request, response, loading, and error states per tab. Duplicate, close other/right/all, or reopen closed tabs.</dd>
+              <dt>Adaptive GNOME UI</dt>
+              <dd>Collapsible sidebar, persisted vertical divider, System/Light/Dark themes, optional code ligatures, and grouped Shortcuts dialog.</dd>
               <dt>Intentional scope limits</dt>
               <dd>REST/HTTP only. GraphQL, WebSockets, gRPC, and pre-request scripting are not included in v2.3.0.</dd>
             </dl>
@@ -349,8 +481,8 @@
           </dl>
         </div>
 
-        <div class="table-wrap">
-          <table class="data-table">
+        <div class="table-wrap responsive-table-wrap">
+          <table class="data-table responsive-table">
             <thead>
               <tr>
                 <th>Benchmark</th>
@@ -361,52 +493,52 @@
             </thead>
             <tbody>
               <tr>
-                <td>1 MB JSON (send + parse)</td>
-                <td>40.7 ms</td>
-                <td><strong>42.1 ms</strong></td>
-                <td>Reused <code>AsyncClient</code> + streaming</td>
+                <td data-label="Benchmark">1 MB JSON (send + parse)</td>
+                <td data-label="Baseline">40.7 ms</td>
+                <td data-label="Current"><strong>42.1 ms</strong></td>
+                <td data-label="Notes">Reused <code>AsyncClient</code> + streaming</td>
               </tr>
               <tr>
-                <td>10 MB JSON (send + parse)</td>
-                <td>39.6 ms</td>
-                <td><strong>39.7 ms</strong></td>
-                <td>Streamed with 512 KB preview guard</td>
+                <td data-label="Benchmark">10 MB JSON (send + parse)</td>
+                <td data-label="Baseline">39.6 ms</td>
+                <td data-label="Current"><strong>39.7 ms</strong></td>
+                <td data-label="Notes">Streamed with 512 KB preview guard</td>
               </tr>
               <tr>
-                <td>20 MB response (Peak RSS)</td>
-                <td>424.6 MB</td>
-                <td><strong>85.4 MB</strong></td>
-                <td>~80.5 MB baseline RSS; temp-file spill &gt;10 MB</td>
+                <td data-label="Benchmark">20 MB response (Peak RSS)</td>
+                <td data-label="Baseline">424.6 MB</td>
+                <td data-label="Current"><strong>85.4 MB</strong></td>
+                <td data-label="Notes">~80.5 MB baseline RSS; temp-file spill &gt;10 MB</td>
               </tr>
               <tr>
-                <td>History page (100k rows DB)</td>
-                <td>1.1 ms</td>
-                <td><strong>1.11 ms</strong></td>
-                <td>SQLite WAL, keyset paging (<code>before_id</code>)</td>
+                <td data-label="Benchmark">History page (100k rows DB)</td>
+                <td data-label="Baseline">1.1 ms</td>
+                <td data-label="Current"><strong>1.11 ms</strong></td>
+                <td data-label="Notes">SQLite WAL, keyset paging (<code>before_id</code>)</td>
               </tr>
               <tr>
-                <td>Collections (10k requests)</td>
-                <td>52.8 ms</td>
-                <td><strong>24.0 ms</strong></td>
-                <td>Blob-free summary query</td>
+                <td data-label="Benchmark">Collections (10k requests)</td>
+                <td data-label="Baseline">52.8 ms</td>
+                <td data-label="Current"><strong>24.0 ms</strong></td>
+                <td data-label="Notes">Blob-free summary query</td>
               </tr>
               <tr>
-                <td>2.32 MB JSON Tree (18k objs)</td>
-                <td>Unformatted</td>
-                <td><strong>1.7 ms</strong> mount</td>
-                <td>18.6 ms off-thread parse; lazy tree</td>
+                <td data-label="Benchmark">2.32 MB JSON Tree (18k objs)</td>
+                <td data-label="Baseline">Unformatted</td>
+                <td data-label="Current"><strong>1.7 ms</strong> mount</td>
+                <td data-label="Notes">18.6 ms off-thread parse; lazy tree</td>
               </tr>
               <tr>
-                <td>Minified HTML (~58 KB)</td>
-                <td>Wrap stall</td>
-                <td><strong>12.8 ms</strong> format</td>
-                <td>2.5 ms initial highlight; wrap off &gt;4 KB/line</td>
+                <td data-label="Benchmark">Minified HTML (~58 KB)</td>
+                <td data-label="Baseline">Wrap stall</td>
+                <td data-label="Current"><strong>12.8 ms</strong> format</td>
+                <td data-label="Notes">2.5 ms initial highlight; wrap off &gt;4 KB/line</td>
               </tr>
               <tr>
-                <td>600-row CSV Table</td>
-                <td>Raw text</td>
-                <td><strong>0.3 ms</strong> parse</td>
-                <td>Virtualized <code>Gtk.ColumnView</code></td>
+                <td data-label="Benchmark">600-row CSV Table</td>
+                <td data-label="Baseline">Raw text</td>
+                <td data-label="Current"><strong>0.3 ms</strong> parse</td>
+                <td data-label="Notes">Virtualized <code>Gtk.ColumnView</code></td>
               </tr>
             </tbody>
           </table>
@@ -428,8 +560,8 @@
           <p class="section-lead">Trade-offs are stated plainly so you can pick the right tool for your workflow.</p>
         </div>
 
-        <div class="table-wrap">
-          <table class="data-table compare-table">
+        <div class="table-wrap responsive-table-wrap">
+          <table class="data-table compare-table responsive-table">
             <thead>
               <tr>
                 <th>Aspect</th>
@@ -439,29 +571,29 @@
             </thead>
             <tbody>
               <tr>
-                <td>UI toolkit</td>
-                <td class="highlight-col">Native GTK4 &amp; Libadwaita (follows GNOME theme/accent)</td>
-                <td>Bundled Chromium web UI</td>
+                <td data-label="Aspect">UI toolkit</td>
+                <td class="highlight-col" data-label="ReqLab 2.3.0">Native GTK4 &amp; Libadwaita (follows GNOME theme/accent)</td>
+                <td data-label="Typical Electron clients">Bundled Chromium web UI</td>
               </tr>
               <tr>
-                <td>App memory (idle RSS)</td>
-                <td class="highlight-col">~80 MB measured on Linux x86_64</td>
-                <td>Varies widely by client; typically several hundred MB+</td>
+                <td data-label="Aspect">App memory (idle RSS)</td>
+                <td class="highlight-col" data-label="ReqLab 2.3.0">~80 MB measured on Linux x86_64</td>
+                <td data-label="Typical Electron clients">Varies widely by client; typically several hundred MB+</td>
               </tr>
               <tr>
-                <td>App download size</td>
-                <td class="highlight-col">996 KB Flatpak <em>(uses shared GNOME 51 runtime)</em> · 1.0 MB AppImage</td>
-                <td>Self-contained runtime, commonly 100–400 MB+</td>
+                <td data-label="Aspect">App download size</td>
+                <td class="highlight-col" data-label="ReqLab 2.3.0">996 KB Flatpak <em>(uses shared GNOME 51 runtime)</em> · 1.0 MB AppImage</td>
+                <td data-label="Typical Electron clients">Self-contained runtime, commonly 100–400 MB+</td>
               </tr>
               <tr>
-                <td>Accounts &amp; storage</td>
-                <td class="highlight-col">Local SQLite + <code>libsecret</code> keyring; no account</td>
-                <td>Often optional or required cloud sync</td>
+                <td data-label="Aspect">Accounts &amp; storage</td>
+                <td class="highlight-col" data-label="ReqLab 2.3.0">Local SQLite + <code>libsecret</code> keyring; no account</td>
+                <td data-label="Typical Electron clients">Often optional or required cloud sync</td>
               </tr>
               <tr>
-                <td>Protocols &amp; scripting</td>
-                <td class="highlight-col">REST / HTTP only</td>
-                <td>Often include GraphQL, gRPC, WebSockets, JS scripts</td>
+                <td data-label="Aspect">Protocols &amp; scripting</td>
+                <td class="highlight-col" data-label="ReqLab 2.3.0">REST / HTTP only</td>
+                <td data-label="Typical Electron clients">Often include GraphQL, gRPC, WebSockets, JS scripts</td>
               </tr>
             </tbody>
           </table>
@@ -650,6 +782,19 @@ meson test -C build --print-errorlogs</code></pre>
       </nav>
     </div>
   </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Enlarged screenshot">
+    <div class="lightbox-bar">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+      <div class="lightbox-actions">
+        <span class="lightbox-count" id="lightbox-count" aria-live="polite"></span>
+        <button type="button" class="lightbox-btn" id="lightbox-prev" aria-label="Previous screenshot">&larr;</button>
+        <button type="button" class="lightbox-btn" id="lightbox-next" aria-label="Next screenshot">&rarr;</button>
+        <button type="button" class="lightbox-btn lightbox-close" id="lightbox-close" aria-label="Close enlarged screenshot">Close</button>
+      </div>
+    </div>
+    <img id="lightbox-img" alt="" />
+  </dialog>
 
   <div class="sr-only" id="a11y-status" aria-live="polite"></div>
   <script src="script.js"></script>
