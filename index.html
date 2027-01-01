@@ -181,80 +181,88 @@
       </div>
     </section>
 
-    <!-- Product Demonstration Video (ready for real Linux recording) -->
+    <!-- Product Demonstration Video (recorded natively from ReqLab v2.3.0) -->
     <section class="section section-alt" id="demo" aria-labelledby="demo-heading">
       <div class="container">
         <div class="section-header">
           <p class="eyebrow">Demo</p>
           <h2 id="demo-heading">See ReqLab in action</h2>
-          <p class="section-lead">A short 30–45 second walkthrough recorded natively on Linux is queued for this slot — no fabricated clips or stock footage.</p>
+          <p class="section-lead">Recorded directly from ReqLab v2.3.0 running natively on Linux (GTK4 &amp; Libadwaita) — silent, captioned, loaded only when you press play.</p>
         </div>
 
         <div class="demo-layout">
           <div class="demo-stage">
-            <!--
-              Drop-in real recording when captured on Linux (WebM/MP4, muted, user-initiated):
-              <video controls preload="none" poster="assets/dark-workbench.png" width="1247" height="830"
-                     aria-label="ReqLab v2.3.0 workflow demonstration on Linux">
+            <div class="demo-video-frame">
+              <video
+                id="demo-video"
+                controls
+                muted
+                playsinline
+                preload="none"
+                width="1240"
+                height="820"
+                poster="assets/reqlab-demo-poster.webp"
+                aria-label="ReqLab v2.3.0 workflow walkthrough recorded natively on Linux"
+              >
                 <source src="assets/reqlab-demo.webm" type="video/webm" />
                 <source src="assets/reqlab-demo.mp4" type="video/mp4" />
-                <track kind="captions" src="assets/reqlab-demo.vtt" srclang="en" label="English" />
+                <track kind="captions" src="assets/reqlab-demo.vtt" srclang="en" label="English" default />
               </video>
-            -->
-            <div class="demo-placeholder" role="region" aria-label="Demonstration video pending real Linux screen recording">
-              <img
-                src="assets/dark-workbench.png"
-                alt="Preview frame of ReqLab v2.3.0 request workbench awaiting screen recording"
-                width="1247"
-                height="830"
-                loading="lazy"
-                decoding="async"
-              />
-              <div class="demo-overlay">
-                <span class="demo-status-badge">Recording coming soon</span>
-                <p>Real 30–45 s GNOME screen capture will replace this preview frame (<code>assets/reqlab-demo.mp4</code>).</p>
-              </div>
+              <button type="button" class="demo-play-overlay" id="demo-play-btn" aria-label="Play 38-second ReqLab walkthrough">
+                <span class="demo-play-pill">
+                  <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5l9 5.5-9 5.5z" fill="currentColor" /></svg>
+                  <span>Play demo (0:38)</span>
+                </span>
+              </button>
             </div>
+            <p class="demo-file-note">216 KB H.264 / 211 KB VP9 · Captions included · Isolated local mock API</p>
           </div>
 
           <div class="demo-outline">
-            <h3>Planned workflow transcript</h3>
-            <p class="demo-outline-note">Keyboard-accessible outline of the recording steps.</p>
+            <h3>Workflow chapters</h3>
+            <p class="demo-outline-note">Select a chapter to jump directly to that step.</p>
             <ol class="demo-steps">
               <li>
-                <span class="step-time">0:00</span>
-                <div>
-                  <strong>Configure a request</strong>
-                  <span>Open a new tab (<kbd>Ctrl</kbd>+<kbd>T</kbd>), focus the URL (<kbd>Ctrl</kbd>+<kbd>L</kbd>), and set method, headers, or JSON body.</span>
-                </div>
+                <button type="button" class="demo-chapter-btn" data-seek="0">
+                  <span class="step-time">0:00</span>
+                  <span><strong>Configure request</strong> Params, headers, and resolved URL preview.</span>
+                </button>
               </li>
               <li>
-                <span class="step-time">0:10</span>
-                <div>
-                  <strong>Send asynchronously</strong>
-                  <span>Press <kbd>Ctrl</kbd>+<kbd>Enter</kbd> and watch the status chip, duration, and response size appear without UI blocking.</span>
-                </div>
+                <button type="button" class="demo-chapter-btn" data-seek="3">
+                  <span class="step-time">0:03</span>
+                  <span><strong>Bearer authentication</strong> Masked token backed by <code>libsecret</code>.</span>
+                </button>
               </li>
               <li>
-                <span class="step-time">0:18</span>
-                <div>
-                  <strong>Inspect the response</strong>
-                  <span>Switch between Formatted, Raw, JSON Tree, Headers table, and Cookies tabs.</span>
-                </div>
+                <button type="button" class="demo-chapter-btn" data-seek="6">
+                  <span class="step-time">0:06</span>
+                  <span><strong>Send &amp; inspect JSON</strong> <code>200 OK</code> response with syntax highlighting.</span>
+                </button>
               </li>
               <li>
-                <span class="step-time">0:28</span>
-                <div>
-                  <strong>Browse Collections &amp; History</strong>
-                  <span>Save the request, search folders, and reopen a past call from day-grouped history.</span>
-                </div>
+                <button type="button" class="demo-chapter-btn" data-seek="11">
+                  <span class="step-time">0:11</span>
+                  <span><strong>Virtualized JSON Tree</strong> Expandable nodes with per-row copy.</span>
+                </button>
               </li>
               <li>
-                <span class="step-time">0:36</span>
-                <div>
-                  <strong>Switch environments</strong>
-                  <span>Toggle active environment variables backed by <code>libsecret</code> with automatic cookie clearing.</span>
-                </div>
+                <button type="button" class="demo-chapter-btn" data-seek="15.5">
+                  <span class="step-time">0:15</span>
+                  <span><strong>Headers &amp; Cookies</strong> Two-column table and session cookies tab.</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="demo-chapter-btn" data-seek="21.3">
+                  <span class="step-time">0:21</span>
+                  <span><strong>Assertions (2/2 PASS)</strong> Status code and JSON path checks.</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="demo-chapter-btn" data-seek="24.8">
+                  <span class="step-time">0:25</span>
+                  <span><strong>Collections, History &amp; Envs</strong> Nested SQLite folders and secrets.</span>
+                </button>
               </li>
             </ol>
           </div>
@@ -373,6 +381,47 @@
             />
           </button>
           <figcaption>Structured environment editor with inline editing and masked secret values.</figcaption>
+        </figure>
+      </article>
+
+      <!-- Row 4: JSON Tree, Auth & Assertions (reversed) -->
+      <article class="showcase-row reverse">
+        <div class="showcase-text">
+          <h3>JSON Tree, Authentication and Assertions</h3>
+          <p>
+            Inspect structured payloads lazily, attach Bearer/Basic/API-key credentials stored via <code>libsecret</code>, and verify responses directly inside the request tab.
+          </p>
+          <ul class="clean-list">
+            <li><strong>Virtualized JSON Tree:</strong> browse large JSON responses (up to 5 MB) with semantic value colors, <em>Collapse All</em>, and one-click copy for values or JSON paths.</li>
+            <li><strong>Auth configuration:</strong> Bearer token, Basic auth, and API key (header or query) fields saved outside plaintext SQLite.</li>
+            <li><strong>Assertions:</strong> validate status codes, response time, headers, JSON paths, or body contents with live pass/fail badges.</li>
+          </ul>
+          <div class="media-toggle" role="tablist" aria-label="Switch deep-inspection screenshot">
+            <button class="inline-tab active" role="tab" aria-selected="true" data-target="inspect-shot" data-src="assets/json-tree.webp" data-alt="ReqLab v2.3.0 virtualized JSON Tree response viewer showing semantic colors and per-row copy icons" data-caption="Virtualized JSON Tree tab with per-row copy and Collapse All">JSON Tree</button>
+            <button class="inline-tab" role="tab" aria-selected="false" data-target="inspect-shot" data-src="assets/auth-body.webp" data-alt="ReqLab v2.3.0 Auth tab configured with masked Bearer token backed by libsecret" data-caption="Auth tab with masked Bearer token stored via libsecret">Auth</button>
+            <button class="inline-tab" role="tab" aria-selected="false" data-target="inspect-shot" data-src="assets/assertions-extract.webp" data-alt="ReqLab v2.3.0 Assertions tab showing 2/2 passing status and JSON path checks" data-caption="Assertions tab showing 2/2 passing status and JSON path rules">Assertions</button>
+          </div>
+        </div>
+        <figure class="showcase-media">
+          <button
+            type="button"
+            class="screenshot-frame shot-trigger"
+            id="inspect-shot-trigger"
+            data-full="assets/json-tree.webp"
+            data-caption="Virtualized JSON Tree tab with per-row copy and Collapse All"
+            aria-label="Enlarge JSON Tree, Auth, or Assertions screenshot"
+          >
+            <img
+              id="inspect-shot"
+              src="assets/json-tree.webp"
+              alt="ReqLab v2.3.0 virtualized JSON Tree response viewer showing semantic colors and per-row copy icons"
+              width="1240"
+              height="820"
+              loading="lazy"
+              decoding="async"
+            />
+          </button>
+          <figcaption id="inspect-shot-caption">Virtualized JSON Tree tab with per-row copy and Collapse All.</figcaption>
         </figure>
       </article>
     </section>

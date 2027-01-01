@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00.000 --> 00:03.000
+Configure a GET request with query parameters, headers, and URL preview.
+
+00:03.000 --> 00:06.000
+Add Bearer token authentication backed by the system Secret Service keyring.
+
+00:06.000 --> 00:11.000
+Send asynchronously and inspect the formatted 200 OK JSON response with syntax highlighting.
+
+00:11.000 --> 00:15.500
+Explore the response in the lazy virtualized JSON Tree tab with per-row copy actions.
+
+00:15.500 --> 00:18.500
+Inspect response headers in a compact two-column table with one-click copy.
+
+00:18.500 --> 00:21.300
+Review session cookies in the dedicated Cookies tab.
+
+00:21.300 --> 00:24.800
+Verify status code and JSON path assertions (2/2 passing).
+
+00:24.800 --> 00:28.000
+Organize endpoints inside nested Collections and folders stored locally in SQLite.
+
+00:28.000 --> 00:31.000
+Browse day-grouped request History with status chips and filters.
+
+00:31.000 --> 00:34.500
+Manage Development and Production Environments with masked Secret variables.

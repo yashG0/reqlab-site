@@ -80,37 +80,76 @@
     });
   });
 
-  // Collections / History showcase switcher
-  const orgBtns = document.querySelectorAll('[data-target]');
-  orgBtns.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      const targetId = btn.getAttribute('data-target');
-      const src = btn.getAttribute('data-src');
-      const alt = btn.getAttribute('data-alt') || '';
-      const caption = btn.getAttribute('data-caption') || '';
-      const targetImg = targetId ? document.getElementById(targetId) : null;
-      const targetCap = targetId ? document.getElementById(targetId + '-caption') : null;
-      const targetTrigger = targetImg ? targetImg.closest('.shot-trigger') : null;
-      if (!targetImg || !src) return;
-
-      orgBtns.forEach(function (b) {
-        const active = b === btn;
-        b.classList.toggle('active', active);
-        b.setAttribute('aria-selected', String(active));
-      });
-      targetImg.classList.add('fading');
-      const img = new Image();
-      img.onload = function () {
-        targetImg.src = src;
-        targetImg.alt = alt;
-        if (targetCap) targetCap.textContent = caption;
-        if (targetTrigger) {
-          targetTrigger.setAttribute('data-full', src);
-          targetTrigger.setAttribute('data-caption', caption);
+  // Demo video click-to-play overlay + interactive chapters
+  const demoVideo = document.getElementById('demo-video');
+  const demoPlayBtn = document.getElementById('demo-play-btn');
+  const demoChapters = document.querySelectorAll('.demo-chapter-btn[data-seek]');
+  if (demoVideo && demoPlayBtn) {
+    demoVideo.controls = false;
+    function activateDemo() {
+      demoPlayBtn.hidden = true;
+      demoVideo.controls = true;
+    }
+    demoPlayBtn.addEventListener('click', function () {
+      activateDemo();
+      const p = demoVideo.play();
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+      demoVideo.focus();
+    });
+    demoVideo.addEventListener('play', activateDemo);
+    demoChapters.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const sec = parseFloat(btn.getAttribute('data-seek') || '0');
+        activateDemo();
+        demoChapters.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+        function seekAndPlay() {
+          try { demoVideo.currentTime = sec; } catch (e) {}
+          const p = demoVideo.play();
+          if (p && typeof p.catch === 'function') p.catch(function () {});
         }
-        targetImg.classList.remove('fading');
-      };
-      img.src = src;
+        if (demoVideo.readyState >= 1) {
+          seekAndPlay();
+        } else {
+          demoVideo.addEventListener('loadedmetadata', seekAndPlay, { once: true });
+          demoVideo.load();
+        }
+      });
+    });
+  }
+
+  // Tabbed screenshot switchers (Collections/History, JSON Tree/Auth/Assertions)
+  document.querySelectorAll('.media-toggle').forEach(function (group) {
+    const btns = group.querySelectorAll('[data-target]');
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const targetId = btn.getAttribute('data-target');
+        const src = btn.getAttribute('data-src');
+        const alt = btn.getAttribute('data-alt') || '';
+        const caption = btn.getAttribute('data-caption') || '';
+        const targetImg = targetId ? document.getElementById(targetId) : null;
+        const targetCap = targetId ? document.getElementById(targetId + '-caption') : null;
+        const targetTrigger = targetImg ? targetImg.closest('.shot-trigger') : null;
+        if (!targetImg || !src) return;
+
+        btns.forEach(function (b) {
+          const active = b === btn;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        targetImg.classList.add('fading');
+        const img = new Image();
+        img.onload = function () {
+          targetImg.src = src;
+          targetImg.alt = alt;
+          if (targetCap) targetCap.textContent = caption;
+          if (targetTrigger) {
+            targetTrigger.setAttribute('data-full', src);
+            targetTrigger.setAttribute('data-caption', caption);
+          }
+          targetImg.classList.remove('fading');
+        };
+        img.src = src;
+      });
     });
   });
 

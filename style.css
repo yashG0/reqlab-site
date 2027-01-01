@@ -591,6 +591,101 @@ a:hover {
   min-width: 0;
 }
 
+.demo-video-frame {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #141418;
+  box-shadow: var(--shadow-shot);
+}
+
+.demo-video-frame video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1240 / 820;
+}
+
+.demo-play-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: rgba(16, 16, 22, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.demo-play-overlay:hover,
+.demo-play-overlay:focus-visible {
+  background: rgba(16, 16, 22, 0.42);
+}
+
+.demo-play-overlay[hidden] {
+  display: none;
+}
+
+.demo-play-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: #5b4be3;
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+}
+
+.demo-file-note {
+  margin: 10px 0 0;
+  font-size: 0.8rem;
+  color: var(--fg-muted);
+}
+
+.demo-steps li {
+  padding: 0;
+  display: block;
+}
+
+.demo-chapter-btn {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 11px 8px;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 10px;
+  text-align: left;
+  font: inherit;
+  font-size: 0.87rem;
+  color: var(--fg-muted);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.12s ease;
+}
+
+.demo-chapter-btn:hover,
+.demo-chapter-btn.is-active {
+  background: var(--surface);
+}
+
+.demo-chapter-btn strong {
+  display: block;
+  color: var(--fg);
+  font-weight: 600;
+  margin-bottom: 1px;
+}
+
 .demo-placeholder {
   position: relative;
   border-radius: var(--radius);
@@ -667,12 +762,7 @@ a:hover {
 }
 
 .demo-steps li {
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
-  gap: 12px;
-  padding: 12px 0;
   border-bottom: 1px solid var(--border);
-  font-size: 0.88rem;
 }
 
 .step-time {
