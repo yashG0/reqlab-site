@@ -502,7 +502,7 @@
             <ul class="cap-list">
               <li>Independent request tabs with reopen closed tab</li>
               <li>Adaptive sidebar, light/dark themes, and saved split divider</li>
-              <li>Full keyboard shortcuts (<code>Ctrl+Enter</code>, <code>Ctrl+L</code>, <code>Ctrl+K</code>)</li>
+              <li>Full keyboard shortcuts (<code>Ctrl+Enter</code>, <code>Ctrl+L</code>, <code>Ctrl+T</code>)</li>
             </ul>
           </div>
 
@@ -744,9 +744,11 @@ chmod +x ReqLab-x86_64.AppImage
                 </a>
               </div>
               <div class="code-box">
-                <pre><code>git clone https://github.com/yashG0/reqlab.git &amp;&amp; cd reqlab
+                <pre><code>git clone https://github.com/yashG0/reqlab.git
+cd reqlab
 meson setup build --prefix=/usr/local
-meson compile -C build &amp;&amp; sudo meson install -C build</code></pre>
+meson compile -C build
+sudo meson install -C build</code></pre>
                 <button class="copy-btn" type="button" aria-label="Copy Meson build commands">Copy</button>
               </div>
               <p class="install-note">Needs Python 3, GTK4, Libadwaita, <code>httpx</code>, and <code>libsecret</code>.</p>
