@@ -1519,6 +1519,20 @@ ol.clean-list {
     padding: 48px 16px;
   }
 
+  .section-header {
+    margin-bottom: 26px;
+  }
+
+  .hero-meta {
+    font-size: 0.72rem;
+    gap: 4px 6px;
+  }
+
+  .hero-meta a,
+  .hero-meta span {
+    white-space: nowrap;
+  }
+
   .cap-columns {
     grid-template-columns: 1fr;
     gap: 24px;
@@ -1555,12 +1569,22 @@ ol.clean-list {
   }
 
   .docs-sidebar nav {
-    gap: 6px 14px;
+    gap: 8px;
   }
 
   .docs-sidebar nav a {
-    font-size: 0.85rem;
-    padding: 3px 0;
+    font-size: 0.81rem;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--fg);
+    line-height: 1.2;
+  }
+
+  .docs-sidebar nav a:hover {
+    border-color: var(--accent);
+    text-decoration: none;
   }
 
   .docs-ext {
