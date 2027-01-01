@@ -643,11 +643,22 @@ a:hover {
 /* Tables */
 .table-wrap {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
+}
+
+.hero-grid > *,
+.showcase-row > *,
+.perf-summary > *,
+.install-layout > *,
+.install-secondary-grid > *,
+.docs-layout > * {
+  min-width: 0;
 }
 
 .data-table {
@@ -760,17 +771,22 @@ a:hover {
 }
 
 .code-box {
-  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
   background: var(--code-bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  padding: 13px 74px 13px 14px;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
+  padding: 13px 14px;
+  overflow: hidden;
 }
 
 .code-box pre {
+  flex: 1;
+  min-width: 0;
   margin: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   font-size: 0.84rem;
   line-height: 1.55;
   color: var(--fg);
@@ -783,9 +799,7 @@ a:hover {
 }
 
 .copy-btn {
-  position: absolute;
-  top: 9px;
-  right: 9px;
+  flex-shrink: 0;
   min-height: 28px;
   padding: 0 10px;
   border-radius: 5px;
@@ -854,6 +868,42 @@ a:hover {
 
 .docs-content {
   max-width: 72ch;
+  min-width: 0;
+}
+
+.docs-content :not(pre) > code {
+  overflow-wrap: anywhere;
+}
+
+.docs-page-hero {
+  padding: 44px 0 32px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.docs-page-hero h1 {
+  margin: 0 0 10px;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.nav a[aria-current="page"],
+.mobile-nav a[aria-current="page"] {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.doc-block .code-box {
+  margin: 12px 0 14px;
+}
+
+.doc-block .table-wrap {
+  margin-top: 12px;
+}
+
+ol.clean-list {
+  list-style: decimal;
 }
 
 .doc-block {
@@ -1024,8 +1074,9 @@ a:hover {
   .code-box {
     display: flex;
     flex-direction: column;
+    align-items: stretch;
     gap: 10px;
-    padding: 12px 12px;
+    padding: 12px;
   }
 
   .code-box pre {
@@ -1034,7 +1085,6 @@ a:hover {
   }
 
   .copy-btn {
-    position: static;
     align-self: flex-end;
   }
 
