@@ -1,6 +1,33 @@
-/* ReqLab — GNOME-inspired, product-first light & dark stylesheet */
+/* ReqLab — Geist Sans + JetBrains Mono typography & GNOME-inspired palette */
+
+@font-face {
+  font-family: "Geist";
+  src: url("assets/fonts/geist-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("assets/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
+  /* Typography tokens */
+  --font-sans: "Geist", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --text-hero: clamp(1.95rem, 3.2vw + 0.55rem, 2.75rem);
+  --text-h2: clamp(1.42rem, 1.8vw + 0.65rem, 1.92rem);
+  --text-h3: clamp(1.06rem, 0.4vw + 0.94rem, 1.22rem);
+  --text-body: clamp(0.95rem, 0.16vw + 0.9rem, 1rem);
+  --text-sm: 0.9rem;
+  --text-meta: 0.8rem;
+  --text-mono: 0.86em;
+
   --bg: #f9f9fa;
   --bg-alt: #f2f2f5;
   --surface: #ffffff;
@@ -89,21 +116,25 @@ body {
   overflow-x: clip;
   background: var(--bg);
   color: var(--fg);
-  font-family: "Adwaita Sans", "Cantarell", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 16px;
-  line-height: 1.6;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.62;
+  font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 code,
 pre,
 kbd {
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
   font-feature-settings: "calt" 0, "liga" 0;
 }
 
 code {
-  font-size: 0.88em;
+  font-size: var(--text-mono);
+  font-weight: 450;
   padding: 1px 5px;
   border-radius: 4px;
   background: var(--surface-subtle);
@@ -287,8 +318,9 @@ a:hover {
   min-height: 42px;
   padding: 0 18px;
   border-radius: var(--radius-sm);
-  font-size: 0.93rem;
-  font-weight: 600;
+  font-size: 0.92rem;
+  font-weight: 560;
+  letter-spacing: -0.008em;
   border: 1px solid transparent;
   transition: background-color 0.14s ease, border-color 0.14s ease;
 }
@@ -342,7 +374,9 @@ a:hover {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  font-size: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: -0.01em;
   color: var(--fg-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -358,19 +392,19 @@ a:hover {
 
 .hero h1 {
   margin: 0 0 16px;
-  font-size: clamp(2rem, 3.6vw, 2.85rem);
-  line-height: 1.12;
-  letter-spacing: -0.028em;
-  font-weight: 700;
+  font-size: var(--text-hero);
+  line-height: 1.08;
+  letter-spacing: -0.032em;
+  font-weight: 650;
   text-wrap: balance;
 }
 
 .hero-desc {
   margin: 0 0 26px;
-  font-size: 1.06rem;
-  line-height: 1.6;
+  font-size: clamp(1rem, 0.35vw + 0.92rem, 1.08rem);
+  line-height: 1.58;
   color: var(--fg-muted);
-  max-width: 48ch;
+  max-width: 46ch;
 }
 
 .hero-actions {
@@ -477,20 +511,21 @@ a:hover {
 }
 
 .eyebrow {
-  margin: 0 0 8px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent);
 }
 
 .section-header h2 {
   margin: 0 0 10px;
-  font-size: clamp(1.55rem, 2.6vw, 2.05rem);
-  line-height: 1.18;
-  letter-spacing: -0.02em;
-  font-weight: 700;
+  font-size: var(--text-h2);
+  line-height: 1.16;
+  letter-spacing: -0.024em;
+  font-weight: 620;
   text-wrap: balance;
 }
 
@@ -531,8 +566,10 @@ a:hover {
 
 .showcase-text h3 {
   margin: 0 0 10px;
-  font-size: 1.32rem;
-  letter-spacing: -0.015em;
+  font-size: var(--text-h3);
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: -0.016em;
 }
 
 .showcase-text > p {
@@ -871,8 +908,9 @@ a:hover {
 .cap-group h3 {
   margin: 0 0 14px;
   padding-bottom: 10px;
-  font-size: 0.98rem;
-  font-weight: 700;
+  font-size: 0.96rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   border-bottom: 1px solid var(--border-strong);
 }
 
@@ -922,14 +960,6 @@ a:hover {
   gap: 12px;
 }
 
-.env-list dt {
-  font-size: 0.76rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--fg-muted);
-  font-weight: 600;
-}
-
 .env-list dd {
   margin: 2px 0 0;
   font-size: 0.88rem;
@@ -977,12 +1007,35 @@ a:hover {
 }
 
 .data-table th {
-  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   color: var(--fg-muted);
-  font-weight: 600;
+  font-weight: 500;
   background: var(--surface-subtle);
+}
+
+#performance .data-table td:nth-child(2),
+#performance .data-table td:nth-child(3) {
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#performance .data-table td:nth-child(3) strong {
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.env-list dt {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--fg-muted);
+  font-weight: 500;
 }
 
 .data-table.compact td,
